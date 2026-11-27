@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Receipt Verification · Talisha Data &amp; Insights Solutions</title>
+<meta name="theme-color" content="#020617">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/x-icon" href="/images/tdlogo.ico">
+<link rel="apple-touch-icon" href="/images/tdlogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{min-height:100dvh;background:#020617;color:#f1f5f9;font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+body::before{content:"";position:fixed;inset:0;background-size:30px 30px;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);-webkit-mask-image:radial-gradient(circle,#000 40%,transparent 80%);mask-image:radial-gradient(circle,#000 40%,transparent 80%);pointer-events:none}
+.orb{position:fixed;width:min(50vw,480px);height:min(50vw,480px);border-radius:50%;filter:blur(80px);opacity:.2;pointer-events:none}
+.orb.a{top:-10%;left:-10%;background:#1f5ca3}.orb.b{bottom:-10%;right:-10%;background:#0d2c50}
+.wrap{position:relative;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.card{border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 120%,rgba(59,130,196,.10),transparent 62%),linear-gradient(180deg,#0f172a,#0b1220);border:1px solid rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 60px -24px rgba(0,0,0,.85)}
+.head{padding:20px 20px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{width:60px;height:60px;border-radius:50%;background:#fff;margin:0 auto 10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.35)}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.head h1{font-size:1.05rem;font-weight:700;line-height:1.3;color:#f1f5f9}
+.eyebrow{margin-top:6px;font:600 10px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#6aa5de}
+.body{padding:22px 20px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.state{display:none;width:100%;flex-direction:column;align-items:center;text-align:center}.state.on{display:flex;animation:in .3s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.spin{width:56px;height:56px;border-radius:50%;border:4px solid rgba(255,255,255,.08);border-top-color:#3b82c4;animation:sp 1s linear infinite;margin-bottom:18px}@keyframes sp{to{transform:rotate(360deg)}}
+h2{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}p.sub{margin-top:6px;font-size:13px;color:#94a3b8}
+.badge{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;position:relative}
+.badge svg{width:34px;height:34px;position:relative}
+.ok .badge{background:rgba(59,130,196,.16);color:#6aa5de}.ok .badge::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(106,165,222,.5);animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.bad .badge{background:rgba(255,138,138,.12);color:#ff8a8a}
+.pill{margin-top:10px;display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:999px;background:rgba(13,44,80,.4);border:1px solid rgba(59,130,196,.3);font:700 10.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9cc4ec}
+.pill.warn{background:rgba(255,196,0,.08);border-color:rgba(255,196,0,.3);color:#fcd34d}
+.list{width:100%;margin-top:20px;text-align:left;border-radius:16px;background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.08);padding:4px 14px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}.row:last-child{border:0}
+.row span:first-child{color:#94a3b8;flex:none}.row span:last-child{font-weight:600;text-align:right;word-break:break-word}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.02em}
+.total{width:100%;margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid rgba(106,165,222,.3);background:linear-gradient(180deg,rgba(59,130,196,.22),rgba(24,74,133,.22))}
+.total span:first-child{font:700 10.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9cc4ec}.total b{font-size:1.4rem;letter-spacing:-.02em}
+.note{margin-top:14px;font-size:11.5px;color:#64748b}
+button{margin-top:18px;min-height:44px;padding:0 22px;border-radius:14px;border:1px solid rgba(106,165,222,.3);background:linear-gradient(180deg,#3b82c4,#184a85);color:#fff;font:700 13px inherit;font-family:inherit;cursor:pointer}
+button:active{transform:scale(.98)}
+.foot{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#64748b;font-weight:700}.foot b{color:#cbd5e1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div>
+<main class="wrap">
+  <section class="card">
+    <header class="head">
+      <div class="logo"><img src="/images/tdlogo.png" alt="Talisha Data &amp; Insights Solutions" onerror="this.parentNode.style.display='none'"></div>
+      <h1>Talisha Data &amp; Insights Solutions</h1>
+      <div class="eyebrow">Receipt verification</div>
+    </header>
+    <div class="body">
+
+      <div id="s-load" class="state on">
+        <div class="spin"></div>
+        <h2>Verifying receipt</h2>
+        <p class="sub">Connecting to ASAX CLOUD secure servers&hellip;</p>
+      </div>
+
+      <div id="s-ok" class="state ok">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></div>
+        <h2>Valid receipt</h2>
+        <div class="pill" id="usage">Scan 1 of 3</div>
+        <div class="list" id="details"></div>
+        <div class="total"><span>Total paid</span><b id="total">Ksh 0</b></div>
+        <p class="note">Phone and ID numbers are partly hidden to protect the customer.</p>
+      </div>
+
+      <div id="s-bad" class="state bad">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div>
+        <h2 id="bad-title">Could not verify</h2>
+        <p class="sub" id="bad-msg"></p>
+        <button id="retry" style="display:none">Try again</button>
+      </div>
+
+    </div>
+  </section>
+  <p class="foot">Powered by <b>ASAX CLOUD</b></p>
+</main>
+
+<script>
+(function () {
+  const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzQoj2jQpQMVTsTR9FpvdfnxfaW438pUu2WwV7jSsVpIq7WJikTb8XmKWJfYxfHMPfN/exec';
+  const $ = id => document.getElementById(id);
+  const show = id => ['s-load', 's-ok', 's-bad'].forEach(s => $(s).classList.toggle('on', s === id));
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const q = new URLSearchParams(location.search);
+  const receiptNo = (q.get('receipt') || q.get('receipt_no') || '').trim(), token = (q.get('token') || '').trim();
+
+  const money = v => { const n = parseFloat(String(v).replace(/,/g, '')); return isNaN(n) ? '' : 'Ksh ' + n.toLocaleString('en-KE', { maximumFractionDigits: 2 }); };
+  const maskPhone = v => { const s = String(v || '').replace(/\s+/g, ''); return s.length < 7 ? (s ? '••••' : '') : s.slice(0, 4) + '•••' + s.slice(-3); };
+  const maskId = v => { const s = String(v || '').trim(); return s.length < 4 ? (s ? '••••' : '') : '•••' + s.slice(-3); };
+  function fmtDate(v) {
+    if (!v) return ''; const d = new Date(v);
+    return isNaN(d) ? String(v) : d.toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function fmtTime(v) {
+    if (!v) return ''; const s = String(v), m = /^(\d{1,2}):(\d{2})/.exec(s);
+    return m ? m[1].padStart(2, '0') + ':' + m[2] : '';          // spreadsheet time cells arrive as 1899 dates; only show clean HH:MM
+  }
+
+  function bad(title, msg, canRetry) {
+    $('bad-title').textContent = title; $('bad-msg').textContent = msg;
+    $('retry').style.display = canRetry ? '' : 'none'; show('s-bad');
+  }
+
+  function render(r, used, max) {
+    const rows = [
+      ['Receipt no.', '<span class="mono">' + esc(r.receipt_no) + '</span>'],
+      ['Date', esc([fmtDate(r.date), fmtTime(r.time)].filter(Boolean).join(' · '))],
+      ['Customer', esc(r.name)],
+      ['Phone', esc(maskPhone(r.phone))],
+      ['ID number', esc(maskId(r.id))],
+      ['Device', esc(r.model)],
+      ['IMEI', '<span class="mono">' + esc(r.imei) + '</span>'],
+      ['Quantity', esc(r.qty)],
+      ['Unit price', esc(money(r.price))],
+      ['Served by', esc(r.front_officer || r.user)]
+    ].filter(x => x[1] && x[1] !== '<span class="mono"></span>' && x[1] !== '');
+    $('details').innerHTML = rows.map(x => '<div class="row"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>').join('');
+    $('total').textContent = money(r.total) || money(r.amount) || '—';
+    const pill = $('usage'); pill.textContent = 'Scan ' + used + ' of ' + max;
+    if (max && used >= max) { pill.classList.add('warn'); pill.textContent += ' · last scan'; }
+    show('s-ok');
+  }
+
+  async function verify() {
+    if (!receiptNo || !token) return bad('Invalid link', 'This verification link is incomplete. Scan the QR code on the receipt again.', false);
+    show('s-load');
+    try {
+      const res = await fetch(BACKEND_URL, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'verifyReceipt', receipt_no: receiptNo, token: token, client_origin: location.href, client_ua: navigator.userAgent })
+      });
+      const data = JSON.parse(await res.text());
+      if (data.status === 'success' && data.receipt) return render(data.receipt, data.usage_count || 1, data.max_uses || 3);
+      const m = String(data.message || '').replace(/^ASAX CLOUD:\s*/, '');
+      bad('Not valid', m || 'This receipt could not be verified. The link may be expired or already used.', false);
+    } catch (e) {
+      bad('Connection problem', 'We could not reach the server. Check your internet and try again.', true);
+    }
+  }
+  $('retry').addEventListener('click', verify);
+  verify();
+})();
+</script>
+</body>
+</html>
