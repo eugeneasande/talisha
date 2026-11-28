@@ -25,7 +25,7 @@
     <link rel="apple-touch-icon" href="/images/tdlogo.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0c0d10">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -588,55 +588,103 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
 
                         <div class="lg:col-span-5 flex justify-center items-start receipt-wrapper mt-6 lg:mt-0">
                             
-                     <div id="receiptPreview" class="rc relative overflow-hidden">
-    <div class="watermark">TALISHA</div>
+<!-- ===================== NEW RECEIPT (Shuhari-style layout, Talisha theme) ===================== -->
+<div id="receiptPreview" class="rc relative overflow-hidden">
+    <img class="rc-wm" src="/images/tdlogo.png" alt="" crossorigin="anonymous" onerror="this.style.display='none'">
 
     <!-- HEADER -->
     <div class="rc-head">
-        <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="rc-logo" crossorigin="anonymous">
-        <h2>Talisha Data &amp; Insights Solutions</h2>
-        <p class="rc-tag">Dealers in: Phones &amp; Electronic Accessories</p>
-        <p>Address : P.O. BOX 84 - 40100, KISUMU</p>
-        <p>Tel : 0717-676373</p>
-        <p>Email : aumalorna@gmail.com</p>
+        <div class="rc-head-l">
+            <div class="rc-brand">
+                <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="rc-logo" crossorigin="anonymous">
+                <h2>Talisha Data &amp; Insights Solutions</h2>
+            </div>
+            <div class="rc-addr">
+                <p>P.O. BOX 84 - 40100, KISUMU</p>
+                <p>TEL: 0717-676373</p>
+                <p>aumalorna@gmail.com</p>
+            </div>
+        </div>
+        <div class="rc-head-r">
+            <span class="rc-eb">Receipt</span>
+            <b id="previewReceiptNo" class="rc-no"></b>
+        </div>
     </div>
 
     <!-- META -->
-    <div class="rc-meta">
-        <div class="rc-line"><span>Receipt #: <b id="previewReceiptNo"></b></span><span id="previewDate"></span></div>
-        <div class="rc-line"><span>Served By: <b id="previewUser"></b></span><span id="previewTime"></span></div>
+    <div class="rc-sec rc-meta">
+        <div class="rc-kv">
+            <span class="k">Date</span><span class="v" id="previewDate"></span>
+            <span class="k">Served by</span><span class="v" id="previewUser"></span>
+            <span class="k">Time</span><span class="v" id="previewTime"></span>
+        </div>
+        <div class="rc-kv">
+            <span class="k">Warranty</span><span class="v" id="previewWarranty"></span>
+        </div>
     </div>
 
-    <!-- CLIENT BOX -->
-    <div class="rc-client">
-        <div>Client: <b id="previewCustomer"></b></div>
-        <div>Phone: <span id="previewPhone"></span></div>
-        <div>ID: <span id="previewId"></span></div>
-        <div>NOK: <span id="previewNokName"></span></div>
-        <div>NOK Tel: <span id="previewNokPhone"></span></div>
+    <!-- CUSTOMER -->
+    <div class="rc-sec">
+        <span class="rc-eb">Customer Details</span>
+        <div class="rc-kv">
+            <span class="k">Name</span><span class="v" id="previewCustomer"></span>
+            <span class="k">Tel</span><span class="v" id="previewPhone"></span>
+            <span class="k">ID No</span><span class="v" id="previewId"></span>
+            <span class="k">NOK Name</span><span class="v" id="previewNokName"></span>
+            <span class="k">NOK Tel</span><span class="v" id="previewNokPhone"></span>
+        </div>
     </div>
 
     <!-- ITEMS -->
-    <div class="rc-items-sec">
-        <div class="rc-colhead"><span>ITEM</span><span>QTY</span><span>TOTAL</span></div>
+    <div class="rc-sec rc-itemsec">
+        <div class="rc-colhead rc-eb"><span>Item Description</span><span>Qty</span><span>Total</span></div>
         <div id="previewItems" class="rc-items"></div>
+    </div>
+
+    <!-- NOTES (hidden automatically when empty) -->
+    <div class="rc-sec rc-notes-sec">
+        <span class="rc-eb">Notes</span>
+        <div class="rc-notes-txt" id="previewNotes"></div>
     </div>
 
     <!-- TOTAL -->
     <div id="totalsContainer" class="rc-total-wrap"></div>
 
-    <!-- NOTES / WARRANTY / FOOTER -->
-    <div class="rc-notes">
-        <div><b>Notes:</b> <span id="previewNotes"></span></div>
-        <div class="rc-warr">Warranty: <b id="previewWarranty"></b></div>
+    <!-- VERIFY -->
+    <div class="rc-verify">
+        <div class="rc-vl">
+            <span class="rc-eb">Dealers in</span>
+            <p>Phones &amp; Electronic Accessories</p>
+        </div>
+        <div class="rc-vr">
+            <div id="receiptQrCode" class="rc-qr"></div>
+            <div class="rc-vt">
+                <b>Verify Receipt</b>
+                <span>Scan to verify<br>or visit our store</span>
+                <em>Ref: <span id="previewRef"></span></em>
+            </div>
+        </div>
     </div>
 
+    <!-- FOOTER -->
     <div class="rc-foot">
-        <p class="rc-goods">Goods Once Sold Will Not Be Re-Accepted</p>
-        <p class="rc-thanks">Thank you for shopping with us</p>
-        <div id="receiptQrCode" class="rc-qr"></div>
+        <div>
+            <p class="rc-thanks">Thank you for shopping with us</p>
+            <p class="rc-goods">Goods Once Sold Will Not Be Re-Accepted</p>
+        </div>
     </div>
 </div>
+<script>
+/* mirror the receipt number into the "Ref:" line (script.js needs no change) */
+(function(){
+  var n=document.getElementById('previewReceiptNo'), r=document.getElementById('previewRef');
+  if(!n||!r) return;
+  function s(){ r.textContent=(n.textContent||'').trim(); }
+  new MutationObserver(s).observe(n,{childList:true,characterData:true,subtree:true});
+  s();
+})();
+</script>
+<!-- ===================== END RECEIPT ===================== -->
 
                         </div>
                     </div>
