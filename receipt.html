@@ -494,6 +494,35 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
                                 </div>
                             </div>
 
+                            <!-- NEXT OF KIN + WARRANTY -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                                <div class="md:col-span-2 flex items-center gap-2 pt-1">
+                                    <i class="fas fa-user-shield text-brand-500 text-xs"></i>
+                                    <span class="text-[10px] md:text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Next of Kin &amp; Warranty</span>
+                                    <span class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></span>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] md:text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">NOK Name</label>
+                                    <input id="nokName" type="text" class="soft-input !text-sm" placeholder="e.g. Josephine Achieng" />
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] md:text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">NOK Phone</label>
+                                    <input id="nokPhone" type="tel" class="soft-input !text-sm" placeholder="01XX / 07XX..." />
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-[10px] md:text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Warranty Period</label>
+                                    <select id="warranty" class="soft-input !text-sm">
+                                        <option value="">Select warranty...</option>
+                                        <option value="No warranty">No warranty</option>
+                                        <option value="3 months">3 months</option>
+                                        <option value="6 months">6 months</option>
+                                        <option value="1 year">1 year</option>
+                                        <option value="2 years">2 years</option>
+                                        <option value="3 years">3 years</option>
+                                    </select>
+                                </div>
+                            </div>
+
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 bg-gray-50 dark:bg-gray-800 p-3 md:p-4 rounded-xl border border-gray-100 dark:border-gray-700">
                                 <div class="md:col-span-1">
                                     <label class="block text-[9px] md:text-[10px] font-bold text-gray-400 uppercase mb-1">Receipt #</label>
@@ -557,46 +586,84 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
                         </div>
 
                         <div class="lg:col-span-5 flex justify-center items-start receipt-wrapper mt-6 lg:mt-0">
-                            <div id="receiptPreview" class="bg-white w-full max-w-[350px] shadow-xl rounded-lg p-4 relative overflow-hidden text-gray-900 border border-gray-200 text-xs">
+                            <!-- ===== RECEIPT 2.0 ===== -->
+                            <div id="receiptPreview" class="rc relative overflow-hidden">
                                 <div class="watermark">TALISHA</div>
-                                <div class="text-center pb-4 border-b border-gray-200 mb-4">
-                                    <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha Data &amp; Insights Solutions" class="h-24 mx-auto mb-2 object-contain block" crossorigin="anonymous">
-                                    <h2 class="text-base font-extrabold text-gray-900 uppercase leading-tight tracking-tight">Talisha Data &amp; Insights Solutions</h2>
-                                    <p class="text-[10px] italic font-semibold text-gray-700 mt-1">Dealers in: Phones &amp; Electronic Accessories</p>
-                                    <div class="text-xs text-gray-700 mt-1 leading-tight">
-                                        <p>P.O. BOX 84 - 40100, KISUMU</p>
-                                        <p>Tel : 0717-676373</p>
-                                        <p>Email : aumalorna@gmail.com</p>
-                                    </div>
-                                </div>
-                                <div class="text-xs mb-4 space-y-1">
-                                    <div class="flex justify-between"><span class="text-gray-700">Receipt #: <b id="previewReceiptNo" class="text-gray-900"></b></span><span id="previewDate" class="text-gray-700"></span></div>
-                                    <div class="flex justify-between"><span class="text-gray-700">Served By: <b id="previewUser" class="text-gray-900"></b></span><span id="previewTime" class="text-gray-700"></span></div>
-                                </div>
-                                <div class="mb-4 bg-gray-50 p-2 rounded text-xs">
-                                    <p class="text-gray-700">Client: <span id="previewCustomer" class="text-gray-900 font-bold"></span></p>
-                                    <p class="text-gray-700">Phone: <span id="previewPhone" class="text-gray-900"></span></p>
-                                    <p class="text-gray-700">ID: <span id="previewId" class="text-gray-900"></span></p>
-                                </div>
-                                <div class="flex font-bold text-xs receipt-line pb-1 mb-2 text-gray-800">
-                                    <div class="flex-grow">ITEM</div>
-                                    <div class="w-8 text-center">QTY</div>
-                                    <div class="w-16 text-right">TOTAL</div>
-                                </div>
-                                <div id="previewItems" class="text-xs text-gray-900 min-h-[50px]"></div>
-                                <div id="totalsContainer" class="mt-4 pt-2 font-bold text-gray-900"></div>
-                                
-                                <div class="mt-4 pt-2 border-t border-dashed border-gray-400 flex justify-between items-end">
-                                    <div class="text-xs w-3/4 pr-2">
-                                        <span class="font-bold text-gray-800">Notes:</span>
-                                        <p id="previewNotes" class="italic leading-tight text-gray-600 mb-2"></p>
-                                        <div class="text-xs text-gray-700 mt-2">
-                                            <p class="mb-1">Goods Once Sold Will Not Be Re-Accepted</p>
+
+                                <!-- HEADER -->
+                                <div class="rc-head">
+                                    <div class="rc-brand">
+                                        <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="rc-logo" crossorigin="anonymous">
+                                        <div class="rc-brand-txt">
+                                            <h2>Talisha Data &amp; Insights Solutions</h2>
+                                            <p>Dealers in: Phones &amp; Electronic Accessories</p>
                                         </div>
                                     </div>
-                                    <div class="w-1/4 flex flex-col items-end justify-end pb-1">
-                                        <div id="receiptQrCode" class="w-16 h-16 bg-white flex items-center justify-center"></div>
+                                    <div class="rc-numrow">
+                                        <span class="rc-numlbl">RECEIPT</span>
+                                        <b id="previewReceiptNo" class="rc-num"></b>
                                     </div>
+                                    <div class="rc-contact">
+                                        <span><i class="fas fa-location-dot"></i> P.O. BOX 84 - 40100, KISUMU</span>
+                                        <span><i class="fas fa-phone"></i> 0717-676373</span>
+                                        <span><i class="fas fa-envelope"></i> aumalorna@gmail.com</span>
+                                    </div>
+                                </div>
+
+                                <div class="rc-body">
+                                    <!-- META -->
+                                    <div class="rc-meta">
+                                        <div><small>DATE</small><b id="previewDate"></b></div>
+                                        <div><small>TIME</small><b id="previewTime"></b></div>
+                                        <div><small>SERVED BY</small><b id="previewUser"></b></div>
+                                    </div>
+
+                                    <!-- CUSTOMER -->
+                                    <div class="rc-sec">
+                                        <div class="rc-title"><i class="fas fa-user"></i> Customer Details</div>
+                                        <div class="rc-row"><span>Name</span><b id="previewCustomer"></b></div>
+                                        <div class="rc-row"><span>Tel</span><b id="previewPhone"></b></div>
+                                        <div class="rc-row"><span>ID No</span><b id="previewId"></b></div>
+                                    </div>
+
+                                    <!-- NEXT OF KIN -->
+                                    <div class="rc-sec">
+                                        <div class="rc-title"><i class="fas fa-user-shield"></i> Next of Kin</div>
+                                        <div class="rc-row"><span>NOK Name</span><b id="previewNokName"></b></div>
+                                        <div class="rc-row"><span>NOK Tel</span><b id="previewNokPhone"></b></div>
+                                    </div>
+
+                                    <!-- ITEMS -->
+                                    <div class="rc-sec">
+                                        <div class="rc-title"><i class="fas fa-mobile-screen"></i> Phone Description</div>
+                                        <div class="rc-colhead"><span>ITEM</span><span>QTY</span><span>TOTAL</span></div>
+                                        <div id="previewItems" class="rc-items"></div>
+                                        <div class="rc-warranty">
+                                            <i class="fas fa-shield-halved"></i>
+                                            <span>WARRANTY</span>
+                                            <b id="previewWarranty"></b>
+                                        </div>
+                                    </div>
+
+                                    <!-- NOTES -->
+                                    <div class="rc-sec rc-notes">
+                                        <div class="rc-title">Notes</div>
+                                        <p id="previewNotes"></p>
+                                    </div>
+                                </div>
+
+                                <!-- TOTAL -->
+                                <div id="totalsContainer" class="rc-total-wrap"></div>
+
+                                <!-- FOOTER -->
+                                <div class="rc-foot">
+                                    <div class="rc-foot-txt">
+                                        <b>Verify Receipt</b>
+                                        <span>Scan the QR code to verify this receipt.</span>
+                                        <em>Thank you for shopping with us</em>
+                                        <small>Goods Once Sold Will Not Be Re-Accepted</small>
+                                    </div>
+                                    <div id="receiptQrCode" class="rc-qr"></div>
                                 </div>
                             </div>
                         </div>
