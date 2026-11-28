@@ -89,11 +89,10 @@ body {
 }
 
 /* --- Tabs (MOBILE OPTIMIZED) --- */
-/* Default (Mobile): Smaller text, tighter padding */
 .nav-pill {
     padding: 0.5rem 0.75rem; 
     border-radius: 10px;
-    font-size: 0.75rem; /* 12px text */
+    font-size: 0.75rem;
     font-weight: 600;
     color: #64748b;
     transition: all 0.2s;
@@ -104,7 +103,6 @@ body {
     gap: 0.35rem;
 }
 
-/* Tablet/Desktop: Restore larger sizes */
 @media (min-width: 768px) {
     .nav-pill {
         padding: 0.75rem 1.5rem;
@@ -280,9 +278,7 @@ html.dark .stat-card h3 {
     color: #f1f5f9;
 }
 
-/* Ensure receipt preview remains light for readability.
-   (The old "html.dark #receiptPreview * { color:#000 !important }" rule was removed:
-   the new receipt sets explicit colours on every element.) */
+/* Receipt preview stays light for readability in dark mode */
 html.dark #receiptPreview {
     background: #ffffff;
     color: #0f172a;
@@ -303,7 +299,6 @@ html.dark #receiptPreview {
     border-left: 3px solid transparent;
 }
 
-/* Dark mode for inbox item */
 html.dark .inbox-item {
     background: #1e293b;
     border-bottom-color: #334155;
@@ -316,13 +311,12 @@ html.dark .inbox-item:hover {
     background-color: #334155;
 }
 
-/* Unread State */
 .inbox-item.unread {
-    background-color: #f1f6fc; /* Brand-50 tint */
+    background-color: #f1f6fc;
     border-left: 3px solid var(--brand-primary);
 }
 html.dark .inbox-item.unread {
-    background-color: #0d2c50; /* Dark Green tint */
+    background-color: #0d2c50;
     border-left-color: #3b82c4;
 }
 
@@ -334,7 +328,6 @@ html.dark .inbox-item.unread .inbox-msg {
     color: #f1f5f9;
 }
 
-/* Read State */
 .inbox-item.read .inbox-msg {
     color: #64748b;
 }
@@ -365,7 +358,6 @@ html.dark .inbox-item.read .inbox-msg {
 .sync-badge.success { background-color: #eef5fc; color: #1f5ca3; border: 1px solid #d6e6f7; }
 .sync-badge.failed { background-color: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; }
 
-/* Dark mode overrides for badges */
 html.dark .sync-badge.pending { background-color: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.2); }
 html.dark .sync-badge.processing { background-color: rgba(234, 88, 12, 0.1); border-color: rgba(234, 88, 12, 0.2); }
 html.dark .sync-badge.success { background-color: rgba(31, 92, 163, 0.1); border-color: rgba(31, 92, 163, 0.2); }
@@ -381,8 +373,8 @@ button, .secondary-btn, .brand-btn, .nav-pill, .history-item, .inbox-item { touc
 @media (hover: none) {
     .result-card:hover, .stat-card:hover, .brand-btn:hover { transform: none; box-shadow: inherit; }
 }
-@media (max-width: 768px) { .soft-input { font-size: 16px; } }            /* stops iOS/Android focus-zoom jump */
-@media (max-width: 360px) {                                                /* Galaxy Z Fold6 cover screen */
+@media (max-width: 768px) { .soft-input { font-size: 16px; } }
+@media (max-width: 360px) {
     .nav-pill { padding: .4rem .5rem; font-size: .7rem; gap: .25rem; }
     .stat-card { padding: 1rem; }
     .brand-btn, .secondary-btn { padding-left: 1rem; padding-right: 1rem; }
@@ -450,7 +442,6 @@ html.dark .soft-input:focus { border-color: rgba(255,255,255,.55); box-shadow: 0
 html.dark .loader { border-color: rgba(255,255,255,.12); border-top-color: #fff; }
 html.dark .asax-badge { color: #9cc4ec; background: rgba(156,196,236,.1); border-color: rgba(156,196,236,.35); }
 @media (min-width: 768px) { .nav-pill { padding: .55rem 1.1rem; font-size: .9rem; } }
-/* header sits near the top; the island floats over it */
 html.dark #mainHeader { top: 10px; margin-top: 10px; }
 
 /* ===== LIGHT theme green accents ===== */
@@ -462,8 +453,9 @@ html:not(.dark) .loader{border-color:rgba(59,130,196,.2);border-top-color:#3b82c
 html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-color:rgba(59,130,196,.35)}
 
 /* =====================================================================
-   RECEIPT 2.0  (modern card; every text colour is explicit so dark mode can't break it)
-   COMPACT: tightened spacing/sizes so the receipt is small like KwikHand's
+   RECEIPT 3.0 — Shuhari-style layout, Talisha theme (blue accent)
+   Matches the markup in receipt.html and the HTML built by script.js.
+   Everything is in em, so the receipt scales with its font-size.
    ===================================================================== */
 #receiptPreview.rc {
     font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
@@ -478,11 +470,11 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
     line-height: 1.4; letter-spacing: 0;
 }
 #receiptPreview.rc * { box-sizing: border-box; }
-#receiptPreview.rc b { font-weight: 700; color: #0f172a; }
+#receiptPreview.rc b, #receiptPreview.rc strong { font-weight: 700; color: #0f172a; }
 
 /* logo watermark */
 .rc-wm {
-    position: absolute; right: -4%; top: 34%; width: 48%;
+    position: absolute; right: -4%; top: 34%; width: 48%; height: auto;
     opacity: .045; filter: grayscale(1);
     pointer-events: none; z-index: 0;
 }
@@ -510,11 +502,11 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
 .rc-head-r {
     border-left: 1px solid #eceff3; padding-left: 1em;
     display: flex; flex-direction: column; justify-content: center;
-    min-width: 6.5em; max-width: 9.5em;
+    min-width: 6.5em; max-width: 9em;
 }
 .rc-head-r .rc-eb { margin-bottom: .5em; }
-.rc-no { display: block; font-size: 1.5em; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.rc-no::after { content: ""; display: block; width: 2.2em; height: 3px; margin-top: .2em; border-radius: 2px; background: #3b82c4; }
+.rc-no { display: block; font-size: 1.15em; line-height: 1.2; letter-spacing: -.01em; overflow-wrap: break-word; word-break: normal; }
+.rc-no::after { content: ""; display: block; width: 2.2em; height: 3px; margin-top: .3em; border-radius: 2px; background: #3b82c4; }
 
 /* sections */
 .rc-sec { position: relative; z-index: 1; padding: 1em 0; border-bottom: 1px solid #eceff3; }
@@ -548,19 +540,19 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
 .rc-item-amt { width: 5.5em; text-align: right; }
 .rc-imei { margin-top: .25em; font-size: .92em; line-height: 1.35; color: #64748b; overflow-wrap: anywhere; }
 
-/* notes — hidden when empty */
+/* notes — script.js hides the whole section when empty */
 .rc-notes-txt { color: #334155; font-weight: 500; overflow-wrap: anywhere; }
-.rc-notes-sec:has(#previewNotes:empty) { display: none; }
 
-/* gross total (markup generated by script.js) */
+/* gross total — markup from script.js:
+   <div class="rc-total"><div><small>…</small><strong>…/=</strong></div><span class="rc-ksh">KSH</span></div> */
 .rc-total-wrap { position: relative; z-index: 1; padding: 1em 0 .9em; border-bottom: 1px solid #eceff3; }
-.rc-total-wrap::before {
-    content: "Gross Total"; display: block; margin-bottom: .55em;
-    font-size: .68em; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #64748b;
+.rc-total { display: flex; justify-content: space-between; align-items: flex-end; gap: .6em; border: 0; padding: 0; }
+.rc-total small {
+    display: block; margin-bottom: .5em;
+    font-size: .68em; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #64748b;
 }
-.rc-total { display: block; font-size: 2.4em; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: #0f172a; border: 0; padding: 0; }
-.rc-total > :not(:last-child) { display: none; }
-.rc-total > :last-child { font: inherit; color: inherit; }
+.rc-total strong { display: block; font-size: 2.4em; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; color: #0f172a; }
+.rc-ksh { padding-bottom: .55em; font-size: .8em; font-weight: 700; letter-spacing: .2em; color: #3b82c4; }
 
 /* verify strip */
 .rc-verify {
@@ -573,11 +565,13 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
 .rc-vr { display: flex; align-items: center; gap: .8em; border-left: 1px solid #eceff3; padding-left: 1em; }
 .rc-qr { padding: 0; background: #fff; width: max-content; flex: none; }
 .rc-qr img, .rc-qr canvas { width: 6.4em !important; height: 6.4em !important; }
+.rc-qr > div + div { display: none; }   /* hide the tiny "SCAN TO VERIFY" label script.js adds */
 .rc-qr:empty { display: none; }
 .rc-vt { display: flex; flex-direction: column; gap: .2em; }
 .rc-vt b { font-size: 1.05em; }
 .rc-vt span { font-size: .82em; line-height: 1.35; color: #64748b; }
 .rc-vt em { font-style: normal; font-size: .8em; color: #334155; margin-top: .25em; overflow-wrap: anywhere; }
+.rc-vt em span { font-size: 1em; color: inherit; }
 
 /* footer */
 .rc-foot { position: relative; z-index: 1; display: flex; gap: .9em; align-items: flex-start; padding-top: 1em; }
