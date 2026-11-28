@@ -465,7 +465,7 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
    RECEIPT 2.0  (modern card; every text colour is explicit so dark mode can't break it)
    ===================================================================== */
 #receiptPreview.rc {
-    font-family: 'IBM Plex Mono', 'Inconsolata', ui-monospace, monospace;
+    font-family: 'Inconsolata', ui-monospace, monospace;
     position: relative; overflow: hidden;
     width: 100%; max-width: 350px; margin: 0 auto;
     padding: 14px 17px 18px;
@@ -473,7 +473,7 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
     background: #ffffff; color: #0f172a;
     border: 1px solid #e5e7eb;
     box-shadow: 0 24px 50px -22px rgba(15, 23, 42, .35);
-    font-size: 10px; line-height: 1.5; letter-spacing: 0;
+    font-size: 12px; line-height: 1.5; letter-spacing: 0;
 }
 #receiptPreview.rc * { box-sizing: border-box; }
 #receiptPreview.rc b { font-weight: 700; color: #0f172a; }
@@ -482,7 +482,7 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
 #receiptPreview.rc .watermark {
     position: absolute; top: 64%; left: 58%;
     transform: translate(-50%, -50%) rotate(-30deg);
-    font-size: 4rem; font-weight: 700; letter-spacing: 2px;
+    font-size: 4.8rem; font-weight: 700; letter-spacing: 2px;
     color: #1d4ed8; opacity: .05;
     z-index: 0; pointer-events: none; white-space: nowrap;
 }
@@ -490,8 +490,8 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
 /* header */
 .rc-head { position: relative; z-index: 1; text-align: center; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
 .rc-logo { display: block; height: 92px; width: auto; max-width: 150px; object-fit: contain; margin: 0 auto 14px; }
-.rc-head h2 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; color: #0f172a; }
-.rc-head p { margin: 0; font-size: 10px; line-height: 1.5; color: #475569; }
+.rc-head h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; color: #0f172a; }
+.rc-head p { margin: 0; font-size: 12px; line-height: 1.5; color: #475569; }
 .rc-head p.rc-tag { margin-top: 2px; font-style: italic; }
 
 /* receipt no / date / served by / time */
@@ -511,7 +511,7 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
 /* items */
 .rc-items-sec { position: relative; z-index: 1; margin-top: 26px; }
 .rc-colhead {
-    display: flex; font-size: 10.5px; font-weight: 700; color: #0f172a;
+    display: flex; font-size: 12.5px; font-weight: 700; color: #0f172a;
     padding-bottom: 1px; border-bottom: 1px dashed #94a3b8;
 }
 .rc-colhead span:nth-child(1) { flex: 1; }
@@ -519,29 +519,29 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
 .rc-colhead span:nth-child(3) { width: 60px; text-align: right; }
 .rc-items { padding-top: 12px; min-height: 34px; }
 .rc-item { padding-bottom: 6px; }
-.rc-item-top { display: flex; align-items: flex-start; font-size: 10.5px; font-weight: 700; line-height: 15px; color: #0f172a; }
+.rc-item-top { display: flex; align-items: flex-start; font-size: 12.5px; font-weight: 700; line-height: 16px; color: #0f172a; }
 .rc-item-name { flex: 1; padding-right: 8px; overflow-wrap: anywhere; }
 .rc-item-qty { width: 44px; text-align: center; }
 .rc-item-amt { width: 60px; text-align: right; }
-.rc-imei { margin-top: 4px; font-size: 9.5px; line-height: 14px; color: #64748b; }
+.rc-imei { margin-top: 4px; font-size: 11.5px; line-height: 14px; color: #64748b; }
 
 /* total */
 .rc-total-wrap { position: relative; z-index: 1; margin-top: 30px; }
 .rc-total {
     display: flex; justify-content: space-between; gap: 8px;
     padding-bottom: 14px; border-bottom: 1px dashed #9ca3af;
-    font-size: 10.5px; font-weight: 700; color: #0f172a;
+    font-size: 12.5px; font-weight: 700; color: #0f172a;
 }
 
 /* notes / warranty */
 .rc-notes { position: relative; z-index: 1; margin-top: 22px; line-height: 20px; color: #475569; }
-.rc-notes b { font-size: 10.5px; }
+.rc-notes b { font-size: 12.5px; }
 .rc-notes span { color: #475569; }
 
 /* footer */
 .rc-foot { position: relative; z-index: 1; margin-top: 12px; }
 .rc-goods { margin: 0; line-height: 20px; color: #475569; }
-.rc-thanks { margin: 0; line-height: 20px; font-size: 10.5px; font-weight: 700; color: #0f172a; }
+.rc-thanks { margin: 0; line-height: 20px; font-size: 12.5px; font-weight: 700; color: #0f172a; }
 .rc-qr { display: flex; flex-direction: column; align-items: center; margin: 12px auto 0; padding: 4px; background: #fff; border-radius: 10px; width: max-content; }
 .rc-qr:empty { display: none; }
 
