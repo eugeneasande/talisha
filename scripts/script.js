@@ -711,7 +711,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Reset container and update classes to stack vertically without height limits
         qrContainer.innerHTML = ''; 
-        qrContainer.className = 'flex flex-col items-center justify-center bg-white';
+        qrContainer.className = 'rc-qr flex flex-col items-center justify-center bg-white';
         
         const VERIFY_BASE = window.location.origin + '/verify';   // Talisha's own verify page (verify.html); hard-code your domain here if you prefer
         const verifyUrl = `${VERIFY_BASE}?receipt=${encodeURIComponent(receiptNo)}&token=${encodeURIComponent(token)}`;
@@ -745,6 +745,13 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('previewUser').textContent = document.getElementById('user').value;
         document.getElementById('previewNotes').textContent = document.getElementById('notes').value;
 
+        // --- NEXT OF KIN + WARRANTY ---
+        document.getElementById('previewNokName').textContent = document.getElementById('nokName').value || 'N/A';
+        document.getElementById('previewNokPhone').textContent = document.getElementById('nokPhone').value || 'N/A';
+        document.getElementById('previewWarranty').textContent = document.getElementById('warranty').value || 'N/A';
+        // Hide the Notes block entirely when there are no notes
+        document.getElementById('previewNotes').parentElement.style.display = document.getElementById('notes').value.trim() ? '' : 'none';
+
         const dStr = document.getElementById('receiptDate').value;
         if (dStr) document.getElementById('previewDate').textContent = new Date(dStr).toLocaleDateString('en-GB');
 
@@ -764,21 +771,24 @@ document.addEventListener('DOMContentLoaded', function() {
             count += qty;
 
             container.innerHTML += `
-                <div class="pb-1 mb-1">
-                    <div class="flex items-start">
-                        <div class="flex-grow font-bold pr-2 leading-tight">${desc}</div>
-                        <div class="w-10 text-center font-bold">${qty}</div>
-                        <div class="w-20 text-right font-bold">${total.toLocaleString()}</div>
+                <div class="rc-item">
+                    <div class="rc-item-top">
+                        <span class="rc-item-name">${desc}</span>
+                        <span class="rc-item-qty">&times;${qty}</span>
+                        <span class="rc-item-amt">${total.toLocaleString()}</span>
                     </div>
-                    ${imei ? `<div class="text-[10px] text-gray-500 font-mono mt-0.5">IMEI: ${imei}</div>` : ''}
+                    ${imei ? `<div class="rc-imei">IMEI ${imei}</div>` : ''}
                 </div>
             `;
         });
 
         document.getElementById('totalsContainer').innerHTML = `
-            <div class="flex justify-between items-center uppercase">
-                <span>TOTAL (${count} items)</span>
-                <span>Ksh ${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
+            <div class="rc-total">
+                <div>
+                    <small>GROSS TOTAL &middot; ${count} item${count === 1 ? '' : 's'}</small>
+                    <strong>${grandTotal.toLocaleString()}/=</strong>
+                </div>
+                <span class="rc-ksh">KSH</span>
             </div>
         `;
 
@@ -1469,6 +1479,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 receipt_no: document.getElementById('receiptNumber').value,
                 notes: document.getElementById('notes').value,
                 front_officer: document.getElementById('frontOfficer').value,
+                nok_name: document.getElementById('nokName').value,
+                nok_phone: document.getElementById('nokPhone').value,
+                warranty: document.getElementById('warranty').value,
                 total_receipt: 0
             });
         });
@@ -1573,6 +1586,9 @@ document.addEventListener('DOMContentLoaded', function() {
             id: document.getElementById('customerId').value,
             notes: document.getElementById('notes').value,
             frontOfficer: document.getElementById('frontOfficer').value, 
+            nokName: document.getElementById('nokName').value,
+            nokPhone: document.getElementById('nokPhone').value,
+            warranty: document.getElementById('warranty').value,
             isSaved: state.isTransactionSaved,
             items: []
         };
@@ -1595,6 +1611,9 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('customerId').value = saved.id || '';
             document.getElementById('notes').value = saved.notes || '';
             document.getElementById('frontOfficer').value = saved.frontOfficer || ''; 
+            document.getElementById('nokName').value = saved.nokName || '';
+            document.getElementById('nokPhone').value = saved.nokPhone || '';
+            document.getElementById('warranty').value = saved.warranty || '';
             document.getElementById('itemsContainer').innerHTML = '';
             
             if (typeof saved.isSaved !== 'undefined') {
@@ -1680,8 +1699,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function loadReceiptFromHistory(data) {
+        const first = (data.items && data.items[0]) || {};
         document.getElementById('customerName').value = data.name;
         document.getElementById('customerPhone').value = data.phone;
+        document.getElementById('customerId').value = first.id || '';
+        document.getElementById('nokName').value = first.nok_name || '';
+        document.getElementById('nokPhone').value = first.nok_phone || '';
+        document.getElementById('warranty').value = first.warranty || '';
         document.getElementById('receiptNumber').value = data.receipt_no;
         document.getElementById('itemsContainer').innerHTML = '';
         
@@ -2047,6 +2071,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('notes').value = '';
         document.getElementById('photoInput').value = '';
         document.getElementById('frontOfficer').value = ''; 
+        document.getElementById('nokName').value = '';
+        document.getElementById('nokPhone').value = '';
+        document.getElementById('warranty').value = '';
         document.getElementById('aiStatus').innerHTML = '';
         document.getElementById('itemsContainer').innerHTML = '';
         addItemRow();
@@ -2352,6 +2379,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('user').value = r.user;
         document.getElementById('customerId').value = r.id || '';
         document.getElementById('frontOfficer').value = r.front_officer || ''; 
+        document.getElementById('nokName').value = r.nok_name || '';
+        document.getElementById('nokPhone').value = r.nok_phone || '';
+        document.getElementById('warranty').value = r.warranty || '';
         document.getElementById('itemsContainer').innerHTML = '';
         
         state.isTransactionSaved = true; 
@@ -2415,12 +2445,18 @@ document.addEventListener('DOMContentLoaded', function() {
     loadSession();
     updateDraftBadge();
 
-    ['customerName', 'customerPhone', 'receiptDate', 'user', 'notes', 'customerId'].forEach(id => {
+    ['customerName', 'customerPhone', 'receiptDate', 'user', 'notes', 'customerId', 'nokName', 'nokPhone', 'warranty'].forEach(id => {
         document.getElementById(id).addEventListener('input', () => {
             state.isTransactionSaved = false; 
             updatePreview();
             saveSession();
         });
+    });
+    // <select> fires "change" reliably across browsers
+    document.getElementById('warranty').addEventListener('change', () => {
+        state.isTransactionSaved = false;
+        updatePreview();
+        saveSession();
     });
 
     // =================================================================
