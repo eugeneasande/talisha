@@ -26,6 +26,7 @@
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0c0d10">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         @keyframes highlightFlash {
@@ -586,86 +587,55 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
                         </div>
 
                         <div class="lg:col-span-5 flex justify-center items-start receipt-wrapper mt-6 lg:mt-0">
-                            <!-- ===== RECEIPT 2.0 ===== -->
                             <div id="receiptPreview" class="rc relative overflow-hidden">
-                                <div class="watermark">TALISHA</div>
+    <div class="watermark">TALISHA</div>
 
-                                <!-- HEADER -->
-                                <div class="rc-head">
-                                    <div class="rc-brand">
-                                        <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="rc-logo" crossorigin="anonymous">
-                                        <div class="rc-brand-txt">
-                                            <h2>Talisha Data &amp; Insights Solutions</h2>
-                                            <p>Dealers in: Phones &amp; Electronic Accessories</p>
-                                        </div>
-                                    </div>
-                                    <div class="rc-numrow">
-                                        <span class="rc-numlbl">RECEIPT</span>
-                                        <b id="previewReceiptNo" class="rc-num"></b>
-                                    </div>
-                                    <div class="rc-contact">
-                                        <span><i class="fas fa-location-dot"></i> P.O. BOX 84 - 40100, KISUMU</span>
-                                        <span><i class="fas fa-phone"></i> 0717-676373</span>
-                                        <span><i class="fas fa-envelope"></i> aumalorna@gmail.com</span>
-                                    </div>
-                                </div>
+    <!-- HEADER -->
+    <div class="rc-head">
+        <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="rc-logo" crossorigin="anonymous">
+        <h2>Talisha Data &amp; Insights Solutions</h2>
+        <p class="rc-tag">Dealers in: Phones &amp; Electronic Accessories</p>
+        <p>Address : P.O. BOX 84 - 40100, KISUMU</p>
+        <p>Tel : 0717-676373</p>
+        <p>Email : aumalorna@gmail.com</p>
+    </div>
 
-                                <div class="rc-body">
-                                    <!-- META -->
-                                    <div class="rc-meta">
-                                        <div><small>DATE</small><b id="previewDate"></b></div>
-                                        <div><small>TIME</small><b id="previewTime"></b></div>
-                                        <div><small>SERVED BY</small><b id="previewUser"></b></div>
-                                    </div>
+    <!-- META -->
+    <div class="rc-meta">
+        <div class="rc-line"><span>Receipt #: <b id="previewReceiptNo"></b></span><span id="previewDate"></span></div>
+        <div class="rc-line"><span>Served By: <b id="previewUser"></b></span><span id="previewTime"></span></div>
+    </div>
 
-                                    <!-- CUSTOMER -->
-                                    <div class="rc-sec">
-                                        <div class="rc-title"><i class="fas fa-user"></i> Customer Details</div>
-                                        <div class="rc-row"><span>Name</span><b id="previewCustomer"></b></div>
-                                        <div class="rc-row"><span>Tel</span><b id="previewPhone"></b></div>
-                                        <div class="rc-row"><span>ID No</span><b id="previewId"></b></div>
-                                    </div>
+    <!-- CLIENT BOX -->
+    <div class="rc-client">
+        <div>Client: <b id="previewCustomer"></b></div>
+        <div>Phone: <span id="previewPhone"></span></div>
+        <div>ID: <span id="previewId"></span></div>
+        <div>NOK: <span id="previewNokName"></span></div>
+        <div>NOK Tel: <span id="previewNokPhone"></span></div>
+    </div>
 
-                                    <!-- NEXT OF KIN -->
-                                    <div class="rc-sec">
-                                        <div class="rc-title"><i class="fas fa-user-shield"></i> Next of Kin</div>
-                                        <div class="rc-row"><span>NOK Name</span><b id="previewNokName"></b></div>
-                                        <div class="rc-row"><span>NOK Tel</span><b id="previewNokPhone"></b></div>
-                                    </div>
+    <!-- ITEMS -->
+    <div class="rc-items-sec">
+        <div class="rc-colhead"><span>ITEM</span><span>QTY</span><span>TOTAL</span></div>
+        <div id="previewItems" class="rc-items"></div>
+    </div>
 
-                                    <!-- ITEMS -->
-                                    <div class="rc-sec">
-                                        <div class="rc-title"><i class="fas fa-mobile-screen"></i> Phone Description</div>
-                                        <div class="rc-colhead"><span>ITEM</span><span>QTY</span><span>TOTAL</span></div>
-                                        <div id="previewItems" class="rc-items"></div>
-                                        <div class="rc-warranty">
-                                            <i class="fas fa-shield-halved"></i>
-                                            <span>WARRANTY</span>
-                                            <b id="previewWarranty"></b>
-                                        </div>
-                                    </div>
+    <!-- TOTAL -->
+    <div id="totalsContainer" class="rc-total-wrap"></div>
 
-                                    <!-- NOTES -->
-                                    <div class="rc-sec rc-notes">
-                                        <div class="rc-title">Notes</div>
-                                        <p id="previewNotes"></p>
-                                    </div>
-                                </div>
+    <!-- NOTES / WARRANTY / FOOTER -->
+    <div class="rc-notes">
+        <div><b>Notes:</b> <span id="previewNotes"></span></div>
+        <div class="rc-warr">Warranty: <b id="previewWarranty"></b></div>
+    </div>
 
-                                <!-- TOTAL -->
-                                <div id="totalsContainer" class="rc-total-wrap"></div>
-
-                                <!-- FOOTER -->
-                                <div class="rc-foot">
-                                    <div class="rc-foot-txt">
-                                        <b>Verify Receipt</b>
-                                        <span>Scan the QR code to verify this receipt.</span>
-                                        <em>Thank you for shopping with us</em>
-                                        <small>Goods Once Sold Will Not Be Re-Accepted</small>
-                                    </div>
-                                    <div id="receiptQrCode" class="rc-qr"></div>
-                                </div>
-                            </div>
+    <div class="rc-foot">
+        <p class="rc-goods">Goods Once Sold Will Not Be Re-Accepted</p>
+        <p class="rc-thanks">Thank you for shopping with us</p>
+        <div id="receiptQrCode" class="rc-qr"></div>
+    </div>
+</div>
                         </div>
                     </div>
                 </div>
