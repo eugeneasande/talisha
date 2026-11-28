@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const CONFIG = {
         API_KEY: "AIzaSyD3X2LfNG7-A8fdejLeUAkpbT7W5_E-Jl4", 
         SHEET_URL: 'https://script.google.com/macros/s/AKfycbzQoj2jQpQMVTsTR9FpvdfnxfaW438pUu2WwV7jSsVpIq7WJikTb8XmKWJfYxfHMPfN/exec',
-        STOCK_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxytBKTnKLYOxkEAofxlCfBZ_7jmXcVPGKoVKHAFiCCupHVamS3WD0tDSUpQXw73qGD/exec',
+        STOCK_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxj6YQOkr7UA8pS7IEf-T-yvTPr4dqn28nxzPdWP7uMBGYuq0H6U6D3WKF8EOxzXyIf/exec',
         COMPANY_NAME: 'Talisha Data & Insights Solutions',
         SESSION_TOKEN_KEY: 'talisha_session_token',
         SESSION_EXPIRY_KEY: 'talisha_session_expiry',
