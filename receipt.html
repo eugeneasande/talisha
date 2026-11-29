@@ -746,6 +746,26 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
   });
 })();
 </script>
+<script>
+/* Compact item view: hide Qty/Price for a single qty-1 item, drop a duplicated "IMEI" prefix */
+(function(){
+  var box=document.getElementById('previewItems'); if(!box) return;
+  var re=/^\s*IMEI\s*\d?\s*[:#\-]\s*|^\s*IMEI\s+/i;
+  function tidy(){
+    var items=box.querySelectorAll('.rc-item');
+    items.forEach(function(it){
+      var q=it.querySelector('.rc-item-qty');
+      var one=!q || /^[×xX]?\s*1$/.test((q.textContent||'').trim());
+      it.classList.toggle('rc-single', items.length===1 && one);
+      it.querySelectorAll('.rc-imei').forEach(function(el){
+        if(el.children.length===0){ var t=el.textContent, n=t.replace(re,''); if(n!==t) el.textContent=n; }
+      });
+    });
+  }
+  new MutationObserver(tidy).observe(box,{childList:true,subtree:true,characterData:true});
+  tidy();
+})();
+</script>
 <!-- ===================== END RECEIPT ===================== -->
 
                         </div>
