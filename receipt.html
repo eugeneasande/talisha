@@ -1095,6 +1095,24 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
                     <p class="text-[10px] text-gray-400 mt-2 alx-hint">Connect once, then use "Sign in with ASAX ACCOUNT" on the login page. Your account details stay saved.</p>
                 </div>
 
+                <!-- TUTORIAL MODE switch -->
+                <div class="tut-card">
+                    <div class="flex items-center gap-3">
+                        <div class="tut-ico"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-gray-800 dark:text-gray-100">Tutorial Mode</h4>
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400">Tap or hover over anything to see what it does.</p>
+                        </div>
+                        <label class="tut-sw">
+                            <input type="checkbox" id="tutToggle">
+                            <span></span>
+                        </label>
+                    </div>
+                    <button type="button" id="tutTourBtn" class="secondary-btn w-full mt-3 text-xs py-2">
+                        <i class="fas fa-route mr-2"></i>Start guided tour
+                    </button>
+                </div>
+
             </div>
             
             <div class="p-4 border-t border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50 flex justify-end gap-3">
@@ -1199,5 +1217,292 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
   });
 })();
 </script>
+
+<!-- ===================== TUTORIAL MODE ===================== -->
+<style id="tutorial-css">
+.tut-card{border-radius:18px;padding:14px;border:1px solid rgba(120,120,128,.2);background:rgba(120,120,128,.06)}
+.tut-ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#3b82c4;background:rgba(59,130,196,.14);box-shadow:0 0 0 1px rgba(59,130,196,.3) inset}
+.tut-sw{position:relative;display:inline-block;width:44px;height:26px;flex:none;cursor:pointer}
+.tut-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.tut-sw span{position:absolute;inset:0;border-radius:999px;background:rgba(120,120,128,.35);transition:background .2s}
+.tut-sw span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.tut-sw input:checked + span{background:#3b82c4}
+.tut-sw input:checked + span::after{transform:translateX(18px)}
+
+body.tut-on .tut-hover{outline:2px dashed rgba(59,130,196,.8);outline-offset:2px;cursor:help}
+.tut-target{outline:3px solid #3b82c4!important;outline-offset:3px;box-shadow:0 0 0 7px rgba(59,130,196,.25)!important;border-radius:12px;position:relative;z-index:5}
+#receiptPreview.tut-target{outline-offset:-3px}
+
+#tutTip{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:10002;width:min(440px,calc(100vw - 24px));padding:14px 16px 14px;border-radius:20px;background:#000;color:#eceef2;border:1px solid rgba(255,255,255,.16);box-shadow:0 22px 50px -10px rgba(0,0,0,.85);font:500 13px/1.45 Inter,system-ui,sans-serif;transform:translate(-50%,140%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.34,1.3,.5,1),opacity .25s,visibility 0s .35s}
+#tutTip.top{bottom:auto;top:calc(78px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%)}
+#tutTip.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.34,1.3,.5,1),opacity .25s}
+#tutTip .tt-h{display:flex;align-items:center;gap:8px}
+#tutTip .tt-h i{color:#3b82c4}
+#tutTip b{flex:1;font-size:14.5px;font-weight:650;color:#fff}
+#tutTip .tt-s{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6aa5de}
+#tutTip #ttX{border:0;background:rgba(255,255,255,.1);color:#eceef2;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1}
+#tutTip p{margin:8px 0 0;color:#b9bfcb;font-size:13px}
+#tutTip .tt-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:flex-end}
+#tutTip .tt-b button{border:0;border-radius:999px;padding:7px 14px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.1);color:#eceef2}
+#tutTip .tt-b button.pri{background:linear-gradient(180deg,#3f86d0,#1f5ca3);color:#fff}
+
+#tutBar{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:10001;display:none;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:999px;background:#000;color:#eceef2;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px -10px rgba(0,0,0,.7);font:600 11.5px Inter,system-ui,sans-serif}
+body.tut-on #tutBar{display:flex}
+#tutBar .dot{width:8px;height:8px;border-radius:50%;background:#3b82c4;box-shadow:0 0 8px #3b82c4}
+#tutBar button{border:0;border-radius:999px;padding:5px 11px;font:600 11.5px Inter,system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.12);color:#eceef2}
+#tutBar button.x{color:#fca5a5}
+@media print{#tutTip,#tutBar{display:none!important}}
+</style>
+
+<div id="tutTip" role="dialog" aria-live="polite" class="no-print">
+    <div class="tt-h"><i class="fas fa-lightbulb"></i><b id="ttT"></b><span class="tt-s" id="ttS"></span><button type="button" id="ttX" aria-label="Close">&times;</button></div>
+    <p id="ttD"></p>
+    <div class="tt-b" id="ttB"></div>
+</div>
+<div id="tutBar" class="no-print">
+    <span class="dot"></span><span>Tutorial mode</span>
+    <button type="button" id="tutBarTour">Tour</button>
+    <button type="button" class="x" id="tutBarOff">Exit</button>
+</div>
+
+<script>
+(function () {
+  var KEY = "talishaTutorial", on = false, bypass = false, cur = null, last = null, tour = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- WHAT EVERYTHING DOES (edit the text here any time) ---------- */
+  var H = [
+    /* top bar */
+    { s: "#welcomeUser", pass: 1, t: "Signed-in user", d: "Shows who is logged in on this device." },
+    { s: "#themeSelect", pass: 1, t: "Theme", d: "Switch between Light, Dark, or follow your device (System)." },
+    { s: '#mainHeader button[onclick="toggleSettingsModal()"]', pass: 1, t: "Settings", d: "Opens system settings: the ASAX ACCOUNT connection and this Tutorial Mode switch." },
+    { s: '#mainHeader button[onclick="toggleInbox()"]', pass: 1, t: "Notifications", d: "Messages about saved receipts, stock syncs and errors. A red number means unread messages." },
+    { s: "#logoutBtn", t: "Logout", d: "Signs you out of this device. Unsaved work is lost, so save a draft first." },
+
+    /* tabs */
+    { s: '[data-tab="receipts"]', pass: 1, t: "New Receipt tab", d: "Where you create a sale: fill in the customer and phone details, then print, download or copy the receipt." },
+    { s: '[data-tab="search"]', pass: 1, t: "Database tab", d: "Search every saved receipt by name, phone number or IMEI. View as cards or a table." },
+    { s: '[data-tab="stats"]', pass: 1, t: "Insights tab", d: "Daily numbers: receipts made, revenue, average sale, a trend chart and agent performance." },
+    { s: '[data-tab="stock-sync"]', pass: 1, t: "Stock Sync tab", d: "Shows whether each sold IMEI was marked as sold in the stock sheet, and lets you retry failures." },
+
+    /* new receipt */
+    { s: "#loadDraftsBtn", t: "Drafts", d: "Opens receipts you saved half-finished so you can continue them. The red number is how many drafts you have." },
+    { s: "#rapidSyncLogBtn", t: "Syncing queue", d: "Appears when Rapid Mode receipts are still uploading in the background. Tap to see the queue." },
+    { s: "#aiProviderSelect", pass: 1, t: "AI engine", d: "Chooses who reads your photo. ASAX AI (Direct) and CLOUD 2 (Puter) work online. ASAX LOCAL works offline on your device but is less accurate, so check its result." },
+    { s: "#triggerAiScanBtn", t: "Scan / Paste Image", d: "Upload or paste a photo, such as a phone box or ID, and the AI fills in the form for you. Always check what it filled." },
+    { s: "#customerName", t: "Customer Name", d: "The buyer's full name. It prints on the receipt and is used when searching later." },
+    { s: "#customerPhone", t: "Phone No.", d: "The customer's phone number. You can search receipts by it later." },
+    { s: "#customerId", t: "ID Number", d: "The customer's national ID or passport number." },
+    { s: "#triggerIdScanBtn", t: "Scan ID Card", d: "Take or upload a photo of the ID card and the ID number is read for you." },
+    { s: "#nokName", t: "NOK Name", d: "Next of kin: a person to contact if the customer cannot be reached." },
+    { s: "#nokPhone", t: "NOK Phone", d: "Phone number of the next of kin." },
+    { s: "#warranty", t: "Warranty Period", d: "How long the phone is covered. It prints on the receipt under Phone Description." },
+    { s: "#capacity", t: "Capacity", d: "The phone's storage, for example 64 GB. Pick from the list or type your own." },
+    { s: "#ram", t: "RAM", d: "The phone's memory, for example 4 GB. Pick from the list or type your own." },
+    { s: "#receiptNumber", t: "Receipt #", d: "Created automatically and cannot be edited. Every sale gets its own number." },
+    { s: "#user", t: "User", d: "The person serving the customer. It prints as Served by." },
+    { s: "#receiptDate", t: "Date", d: "The sale date. It starts as today. Change it only for a back-dated sale." },
+    { s: "#receiptTime", t: "Time", d: "The time of the sale. It is filled in automatically." },
+    { s: "#addItemBtn", t: "Add item", d: "Adds another phone or product row to this receipt." },
+    { s: "#itemsContainer", t: "Items", d: "Each row is one phone: model, IMEI, quantity and price. Use the camera or scan button on a row to read the IMEI barcode, and the remove button to delete a row." },
+    { s: "#notes", t: "Notes", d: "Extra details to print on the receipt. The Notes section hides itself when this is empty." },
+    { s: "#rapidModeContainer", t: "Rapid Mode", d: "When on, the receipt downloads instantly and saves to the cloud in the background, so you can serve the next customer without waiting." },
+    { s: "#saveDraftBtn", t: "Draft", d: "Saves this receipt on your device without finishing it. Reopen it from Drafts." },
+    { s: "#printBtn", t: "Print", d: "Prints the receipt in an 80mm slip layout." },
+    { s: "#downloadBtn", t: "Download", d: "Saves the receipt as an image and records the sale." },
+    { s: "#copyBtn", t: "Copy", d: "Copies the receipt image so you can paste it into WhatsApp or another app." },
+    { s: "#newSaleBtn", t: "Clear / New Sale", d: "Empties the whole form to start a new sale. Download or save a draft first if you need this one." },
+    { s: "#receiptPreview", pass: 1, t: "Receipt preview", d: "A live preview of the receipt. It updates as you type, and this is exactly what gets printed or downloaded. The QR code lets anyone verify the receipt." },
+    { s: "#historyFab", t: "Local History", d: "Opens receipts made on this device. Search them and tap one to reload it." },
+
+    /* database */
+    { s: "#viewGridBtn", pass: 1, t: "Cards view", d: "Shows results as cards." },
+    { s: "#viewTableBtn", pass: 1, t: "Table view", d: "Shows results as a compact table." },
+    { s: "#sortOption", pass: 1, t: "Sort", d: "Order results by newest, oldest or receipt number." },
+    { s: "#searchInput", t: "Search box", d: "Type a customer name, phone number or IMEI to find a saved receipt." },
+    { s: "#doSearchBtn", t: "Search", d: "Runs the search in the cloud database." },
+    { s: "#prevPageBtn, #nextPageBtn", t: "Pages", d: "Move between pages of results." },
+
+    /* insights */
+    { s: "#statsDateInput", pass: 1, t: "Date", d: "Pick the day you want to see numbers for." },
+    { s: ".stat-card", pass: 1, t: "Summary figure", d: "Receipts is the count for the day, Revenue the total money, and Avg Sale the revenue divided by receipts." },
+    { s: "#dailySalesChart", pass: 1, t: "Trend chart", d: "Shows how sales moved over time." },
+    { s: "#officerLeaderboard", t: "Agent(s) Performance", d: "Ranks staff by sales. Tap a person to see their revenue and each transaction." },
+    { s: "#statsList", pass: 1, t: "Log", d: "Every receipt made on the selected day." },
+
+    /* stock sync */
+    { s: '[onclick*="fetchGlobalFailures"]', t: "Check Cloud Errors", d: "Loads sync failures from all users, not just this device." },
+    { s: '[onclick*="runDeepAudit"]', t: "Deep Scan (All History)", d: "Re-checks every past receipt against the stock sheet to find IMEIs that were never marked sold." },
+    { s: '[onclick*="clearSuccessful"]', t: "Clear Success", d: "Removes the successful rows from the list so only problems remain." },
+    { s: '[onclick*="retryAllFailed"]', t: "Retry Failed", d: "Tries again to mark every failed IMEI as sold." },
+    { s: "#sync-stat-pending, #sync-stat-success, #sync-stat-failed", pass: 1, t: "Sync counters", d: "Pending is waiting to sync, Success is done, and Failed needs your attention." },
+    { s: "#syncLogBody", t: "Local Device Logs", d: "Each sale made on this device and whether its stock update worked. Use the row action to retry one." },
+
+    /* settings and notifications */
+    { s: "#asaxLinkBtn", t: "ASAX ACCOUNT", d: "Connects or disconnects your ASAX ACCOUNT so you can use Sign in with ASAX ACCOUNT on the login page." },
+    { s: '#inboxPanel button[onclick="markAllRead()"]', t: "Mark read", d: "Marks every notification as read." },
+    { s: '#inboxPanel button[onclick="clearInbox()"]', t: "Clear all", d: "Deletes every notification." }
+  ];
+
+  /* ---------- GUIDED TOUR ---------- */
+  var TOUR = [
+    { s: '[data-tab="receipts"]', tab: "receipts" },
+    { s: "#triggerAiScanBtn" }, { s: "#customerName" }, { s: "#triggerIdScanBtn" },
+    { s: "#nokName" }, { s: "#warranty" }, { s: "#capacity" }, { s: "#addItemBtn" },
+    { s: "#rapidModeContainer" }, { s: "#saveDraftBtn" }, { s: "#downloadBtn" }, { s: "#receiptPreview" },
+    { s: "#searchInput", tab: "search" },
+    { s: "#statsDateInput", tab: "stats" },
+    { s: '[onclick*="retryAllFailed"]', tab: "stock-sync" },
+    { s: '#mainHeader button[onclick="toggleInbox()"]', tab: "receipts" },
+    { s: '#mainHeader button[onclick="toggleSettingsModal()"]' }
+  ];
+
+  /* ---------- helpers ---------- */
+  function store(v) { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} }
+  function read() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+
+  function find(el) {
+    if (!el || !el.closest) return null;
+    var best = null, bm = null;
+    for (var i = 0; i < H.length; i++) {
+      var m = el.closest(H[i].s);
+      if (m && (!bm || bm.contains(m))) { best = H[i]; bm = m; }
+    }
+    return best ? { h: best, el: bm } : null;
+  }
+
+  function clearTarget() { if (cur) { cur.classList.remove("tut-target"); cur = null; } }
+  function hide() { $("tutTip").classList.remove("show"); clearTarget(); }
+
+  function show(o) {
+    clearTarget();
+    $("ttT").textContent = o.t || "";
+    $("ttD").textContent = o.d || "";
+    $("ttS").textContent = o.step || "";
+    var b = $("ttB"); b.innerHTML = "";
+    (o.btns || []).forEach(function (x) {
+      var n = document.createElement("button");
+      n.type = "button"; n.textContent = x[0]; if (x[2]) n.className = x[2];
+      n.onclick = x[1]; b.appendChild(n);
+    });
+    var tip = $("tutTip");
+    function place() {
+      if (!o.el) { tip.classList.remove("top"); return; }
+      var r = o.el.getBoundingClientRect();
+      tip.classList.toggle("top", r.top + r.height / 2 > window.innerHeight * 0.5);
+    }
+    if (o.el) {
+      o.el.classList.add("tut-target"); cur = o.el;
+      if (o.scroll) { try { o.el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+    }
+    place();
+    if (o.scroll) setTimeout(place, 420);
+    tip.classList.add("show");
+  }
+
+  function showFor(f, blocked, target) {
+    tour = null;
+    var btns = [];
+    if (blocked) btns.push(["Run it anyway", function () {
+      hide(); bypass = true; try { (target || f.el).click(); } catch (e) {} bypass = false;
+    }, ""]);
+    btns.push(["Got it", hide, "pri"]);
+    show({ t: f.h.t, d: f.h.d + (blocked ? " (Paused in tutorial mode.)" : ""), el: f.el, btns: btns });
+  }
+
+  /* ---------- tour ---------- */
+  function endTour() {
+    tour = null; hide();
+    var b = document.querySelector('[data-tab="receipts"]');
+    if (b) { bypass = true; b.click(); bypass = false; }
+  }
+  function tourGo(i) {
+    if (i < 0) i = 0;
+    if (i >= TOUR.length) { endTour(); return; }
+    var st = TOUR[i];
+    if (st.tab) {
+      var tb = document.querySelector('[data-tab="' + st.tab + '"]');
+      if (tb) { bypass = true; tb.click(); bypass = false; }
+    }
+    setTimeout(function () {
+      var el = document.querySelector(st.s), f = find(el);
+      if (!el || !f || !el.offsetParent && el.id !== "receiptPreview") { tourGo(i + 1); return; }
+      tour = i;
+      var btns = [];
+      if (i > 0) btns.push(["Back", function () { tourGo(i - 1); }, ""]);
+      btns.push(["End tour", endTour, ""]);
+      btns.push([i === TOUR.length - 1 ? "Finish" : "Next", function () { tourGo(i + 1); }, "pri"]);
+      show({ t: f.h.t, d: f.h.d, el: f.el, step: (i + 1) + " / " + TOUR.length, btns: btns, scroll: true });
+    }, st.tab ? 160 : 0);
+  }
+  function startTour() {
+    var m = $("settingsModal");
+    if (m && !m.classList.contains("hidden") && window.toggleSettingsModal) window.toggleSettingsModal();
+    if (!on) setOn(true, true);
+    tourGo(0);
+  }
+
+  /* ---------- on / off ---------- */
+  function setOn(v, silent) {
+    on = !!v; store(on);
+    document.body.classList.toggle("tut-on", on);
+    var cb = $("tutToggle"); if (cb) cb.checked = on;
+    if (!on) { tour = null; hide(); document.querySelectorAll(".tut-hover").forEach(function (n) { n.classList.remove("tut-hover"); }); return; }
+    if (!silent) {
+      show({
+        t: "Tutorial mode is on",
+        d: "Tap or hover over any button, field or tab to see what it does. Buttons are paused while this is on. Use Run it anyway in a card if you really want to press one. Turn it off in Settings or with Exit.",
+        btns: [["Start tour", startTour, "pri"], ["Got it", hide, ""]]
+      });
+    }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    if (!on || bypass) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#tutTip, #tutBar, .tut-card")) return;
+    var f = find(t);
+    if (!f) return;
+    var tag = t.tagName, isField = (tag === "INPUT" && t.type !== "checkbox") || tag === "SELECT" || tag === "TEXTAREA";
+    if (isField || f.h.pass) { showFor(f, false, t); return; }
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    last = t;
+    showFor(f, true, last);
+  }, true);
+
+  document.addEventListener("focusin", function (e) {
+    if (!on || bypass) return;
+    var t = e.target;
+    if (!t || !t.closest || t.closest("#tutTip, #tutBar, .tut-card")) return;
+    var f = find(t);
+    if (f && f.el !== cur && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) showFor(f, false, t);
+  });
+
+  document.addEventListener("mouseover", function (e) {
+    if (!on) return;
+    document.querySelectorAll(".tut-hover").forEach(function (n) { n.classList.remove("tut-hover"); });
+    if (!e.target.closest || e.target.closest("#tutTip, #tutBar")) return;
+    var f = find(e.target);
+    if (f && f.el !== cur) f.el.classList.add("tut-hover");
+  });
+  document.addEventListener("mouseleave", function () {
+    document.querySelectorAll(".tut-hover").forEach(function (n) { n.classList.remove("tut-hover"); });
+  });
+
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && on) { tour = null; hide(); } });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    $("ttX").onclick = function () { tour = null; hide(); };
+    $("tutToggle").addEventListener("change", function () { setOn(this.checked); });
+    $("tutTourBtn").addEventListener("click", startTour);
+    $("tutBarTour").addEventListener("click", startTour);
+    $("tutBarOff").addEventListener("click", function () { setOn(false); });
+    if (read()) setOn(true, true);
+  });
+})();
+</script>
+<!-- =================== END TUTORIAL MODE =================== -->
 </body>
 </html>
