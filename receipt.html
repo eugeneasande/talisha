@@ -522,6 +522,21 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
                                         <option value="3 years">3 years</option>
                                     </select>
                                 </div>
+                                <!-- NEW: Capacity + RAM (shown on the receipt under Phone Description) -->
+                                <div>
+                                    <label class="block text-[10px] md:text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Capacity</label>
+                                    <input id="capacity" list="capacityList" type="text" class="soft-input !text-sm" placeholder="e.g. 64 GB" />
+                                    <datalist id="capacityList">
+                                        <option value="16 GB"><option value="32 GB"><option value="64 GB"><option value="128 GB"><option value="256 GB"><option value="512 GB">
+                                    </datalist>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] md:text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">RAM</label>
+                                    <input id="ram" list="ramList" type="text" class="soft-input !text-sm" placeholder="e.g. 4 GB" />
+                                    <datalist id="ramList">
+                                        <option value="2 GB"><option value="3 GB"><option value="4 GB"><option value="6 GB"><option value="8 GB"><option value="12 GB">
+                                    </datalist>
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 bg-gray-50 dark:bg-gray-800 p-3 md:p-4 rounded-xl border border-gray-100 dark:border-gray-700">
@@ -618,9 +633,6 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
             <span class="k">Served by</span><span class="v" id="previewUser"></span>
             <span class="k">Time</span><span class="v" id="previewTime"></span>
         </div>
-        <div class="rc-kv">
-            <span class="k">Warranty</span><span class="v" id="previewWarranty"></span>
-        </div>
     </div>
 
     <!-- CUSTOMER -->
@@ -635,15 +647,17 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
         </div>
     </div>
 
-    <!-- ITEMS -->
+    <!-- PHONE DESCRIPTION (items are generated into #previewItems by script.js) -->
     <div class="rc-sec rc-itemsec">
-  <div class="rc-colhead rc-eb" style="display: grid; grid-template-columns: 1fr 60px 90px; gap: 12px;">
-    <span>Item Description</span>
-    <span style="text-align: center;">Qty</span>
-    <span style="text-align: right;">Total</span>
-  </div>
-  <div id="previewItems" class="rc-items"></div>
-</div>
+        <span class="rc-eb">Phone Description</span>
+        <div id="previewItems" class="rc-items"></div>
+        <div class="rc-kv rc-spec">
+            <div class="rc-row" id="rowCapacity" hidden><span class="k">Capacity</span><span class="v" id="previewCapacity"></span></div>
+            <div class="rc-row" id="rowRam" hidden><span class="k">RAM</span><span class="v" id="previewRam"></span></div>
+            <div class="rc-row" id="rowWarranty" hidden><span class="k">Warranty</span><span class="v" id="previewWarranty"></span></div>
+        </div>
+    </div>
+
     <!-- NOTES (hidden automatically when empty) -->
     <div class="rc-sec rc-notes-sec">
         <span class="rc-eb">Notes</span>
@@ -653,11 +667,23 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
     <!-- TOTAL -->
     <div id="totalsContainer" class="rc-total-wrap"></div>
 
-    <!-- VERIFY -->
+    <!-- VERIFY (Partners on the left, QR on the right) -->
     <div class="rc-verify">
-        <div class="rc-vl">
-            <span class="rc-eb">Dealers in</span>
-            <p>Phones &amp; Electronic Accessories</p>
+        <div class="rc-vl rc-partners">
+            <span class="rc-eb">Partners</span>
+            <div class="rc-plogos">
+                <span class="rc-p rc-samsung">
+                    <img src="/images/samsung.png" alt="Samsung" style="display:none" crossorigin="anonymous"
+                         onload="this.style.display='block';this.nextElementSibling.style.display='none'">
+                    <span class="rc-pt">SAMSUNG</span>
+                </span>
+                <i class="rc-psep"></i>
+                <span class="rc-p rc-watu">
+                    <img src="/images/watu.png" alt="watu" style="display:none" crossorigin="anonymous"
+                         onload="this.style.display='block';this.nextElementSibling.style.display='none'">
+                    <span class="rc-pt">watu</span>
+                </span>
+            </div>
         </div>
         <div class="rc-vr">
             <div id="receiptQrCode" class="rc-qr"></div>
@@ -674,6 +700,7 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
         <div>
             <p class="rc-thanks">Thank you for shopping with us</p>
             <p class="rc-goods">Goods Once Sold Will Not Be Re-Accepted</p>
+            <p class="rc-dealers">Dealers in Phones &amp; Electronic Accessories</p>
         </div>
     </div>
 </div>
@@ -685,6 +712,37 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
   function s(){ r.textContent=(n.textContent||'').trim(); }
   new MutationObserver(s).observe(n,{childList:true,characterData:true,subtree:true});
   s();
+})();
+</script>
+<script>
+/* Capacity / RAM / Warranty rows in the preview (rows hide themselves when empty) */
+(function(){
+  function pair(inId, outId, rowId){
+    var i=document.getElementById(inId), o=document.getElementById(outId), r=document.getElementById(rowId);
+    if(!o||!r) return function(){};
+    function s(){ var v=i?(i.value||'').trim():''; o.textContent=v; r.hidden=!v; }
+    if(i){ i.addEventListener('input',s); i.addEventListener('change',s); }
+    s(); return s;
+  }
+  var syncCap=pair('capacity','previewCapacity','rowCapacity');
+  var syncRam=pair('ram','previewRam','rowRam');
+
+  var w=document.getElementById('previewWarranty'), wr=document.getElementById('rowWarranty');
+  function syncW(){ if(wr&&w) wr.hidden=!(w.textContent||'').trim(); }
+  if(w) new MutationObserver(syncW).observe(w,{childList:true,characterData:true,subtree:true});
+  syncW();
+
+  /* Clear / New Sale: wipe the two new fields too (only if the sale was actually cleared) */
+  var n=document.getElementById('newSaleBtn');
+  if(n) n.addEventListener('click',function(){
+    setTimeout(function(){
+      var c=document.getElementById('customerName');
+      if(c && !c.value){
+        ['capacity','ram'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+        syncCap(); syncRam();
+      }
+    },80);
+  });
 })();
 </script>
 <!-- ===================== END RECEIPT ===================== -->
