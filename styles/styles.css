@@ -586,3 +586,69 @@ html:not(.dark) .asax-badge{color:#184a85;background:rgba(59,130,196,.1);border-
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
 }
+
+
+
+#receiptPreview.rc { padding: 1.6em 1.5em 1.4em; }
+#receiptPreview.rc .rc-sec { padding: 1.15em 0; }
+#receiptPreview.rc .rc-kv { gap: .65em .7em; }
+#receiptPreview.rc .rc-total-wrap { padding: 1.1em 0 1em; }
+#receiptPreview.rc .rc-verify { padding: 1.15em 0; }
+
+/* meta: single column (Date / Served by / Time) */
+#receiptPreview.rc .rc-meta { display: block; }
+#receiptPreview.rc .rc-meta > div:first-child { padding-right: 0; }
+
+/* rows that can hide themselves when empty (Capacity, RAM, Warranty) */
+.rc-row { display: contents; }
+.rc-row[hidden] { display: none; }
+.rc-spec { margin-top: .65em; }
+
+/* ---- generated item rows (script.js) shown as key/value lines ---- */
+#receiptPreview.rc .rc-item {
+    display: grid; grid-template-columns: 6.2em 1fr; gap: .65em .7em;
+    padding: .8em 0; border-top: 1px dashed #e2e8f0;
+}
+#receiptPreview.rc .rc-item:first-child { border-top: 0; padding-top: 0; }
+#receiptPreview.rc .rc-item-top { display: contents; }
+
+#receiptPreview.rc .rc-item-name,
+#receiptPreview.rc .rc-item-qty,
+#receiptPreview.rc .rc-item-amt,
+#receiptPreview.rc .rc-imei {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 6.2em 1fr; column-gap: .7em; align-items: baseline;
+    width: auto; margin: 0; padding: 0;
+    text-align: left; font-size: 1em; font-weight: 500; line-height: 1.4;
+    color: #0f172a; overflow-wrap: anywhere;
+}
+#receiptPreview.rc .rc-item-name::before,
+#receiptPreview.rc .rc-item-qty::before,
+#receiptPreview.rc .rc-item-amt::before,
+#receiptPreview.rc .rc-imei::before {
+    font-size: .95em; font-weight: 400; color: #64748b;
+}
+#receiptPreview.rc .rc-item-name::before { content: "Phone model"; }
+#receiptPreview.rc .rc-item-qty::before  { content: "Qty"; }
+#receiptPreview.rc .rc-item-amt::before  { content: "Price"; }
+#receiptPreview.rc .rc-imei::before      { content: "IMEI"; }
+
+/* ---- Partners (left of the verify QR) ---- */
+.rc-partners .rc-eb { display: block; margin-bottom: .9em; }
+.rc-plogos { display: flex; align-items: center; flex-wrap: wrap; gap: .6em .8em; }
+.rc-p { display: flex; align-items: center; min-height: 2em; }
+.rc-p img { height: 1.6em; width: auto; max-width: 6em; object-fit: contain; }
+.rc-psep { flex: none; width: 1px; height: 1.8em; background: #e5e9ef; }
+/* text wordmarks, used until /images/samsung.png and /images/watu.png exist */
+#receiptPreview.rc .rc-pt { line-height: 1; white-space: nowrap; }
+#receiptPreview.rc .rc-samsung .rc-pt {
+    font-family: 'Inter', sans-serif; font-weight: 800; font-size: .86em;
+    letter-spacing: .07em; color: #0f172a;
+}
+#receiptPreview.rc .rc-watu .rc-pt {
+    font-family: 'Outfit', 'Inter', sans-serif; font-weight: 600; font-size: 1.75em;
+    letter-spacing: -.02em; color: #0e9aa7;
+}
+
+/* footer dealer line */
+#receiptPreview.rc .rc-dealers { margin: .5em 0 0; font-size: .78em; color: #94a3b8; }
