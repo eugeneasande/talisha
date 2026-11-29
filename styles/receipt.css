@@ -205,3 +205,49 @@
 
 /* footer dealer line */
 #receiptPreview.rc .rc-dealers { margin: .5em 0 0; font-size: .78em; color: #94a3b8; }
+
+/* =====================================================================
+   RECEIPT 3.2: compact, fits the screen (top & bottom stay visible)
+   ===================================================================== */
+@media screen {
+
+    /* Mobile / tablet: smaller text, narrower card, breathing room around it */
+    #receiptPreview.rc {
+        max-width: 340px;
+        font-size: clamp(10px, 2.9vw, 12px);
+        padding: 1.1em 1.1em 1em;
+        border-radius: 1em;
+        margin: 4px auto 80px;          /* space at the bottom so the history button never covers it */
+    }
+    #receiptPreview.rc .rc-sec         { padding: .7em 0; }
+    #receiptPreview.rc .rc-sec > .rc-eb{ margin-bottom: .55em; }
+    #receiptPreview.rc .rc-head        { padding-bottom: .7em; }
+    #receiptPreview.rc .rc-addr        { margin-top: .55em; }
+    #receiptPreview.rc .rc-kv          { gap: .35em .6em; grid-template-columns: 5.4em 1fr; }
+    #receiptPreview.rc .rc-item        { gap: .35em .6em; padding: .5em 0; grid-template-columns: 5.4em 1fr; }
+    #receiptPreview.rc .rc-item-name,
+    #receiptPreview.rc .rc-item-qty,
+    #receiptPreview.rc .rc-item-amt,
+    #receiptPreview.rc .rc-imei        { grid-template-columns: 5.4em 1fr; column-gap: .6em; }
+    #receiptPreview.rc .rc-total-wrap  { padding: .7em 0; }
+    #receiptPreview.rc .rc-total strong{ font-size: 1.9em; }
+    #receiptPreview.rc .rc-verify      { padding: .7em 0; gap: .7em; }
+    #receiptPreview.rc .rc-qr img,
+    #receiptPreview.rc .rc-qr canvas   { width: 5em !important; height: 5em !important; }
+    #receiptPreview.rc .rc-logo        { height: 2.4em; }
+    #receiptPreview.rc .rc-foot        { padding-top: .7em; }
+}
+
+/* Desktop: keep the receipt pinned and scale it to the window height,
+   so it always sits between the top bar and the bottom of the screen */
+@media screen and (min-width: 1024px) {
+    .receipt-wrapper {
+        position: sticky;
+        top: 84px;                       /* just below the floating header */
+        align-self: start;
+    }
+    #receiptPreview.rc {
+        margin: 0 auto;
+        font-size: clamp(8.5px, calc((100vh - 140px) / 62), 12.5px);
+    }
+}
