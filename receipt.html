@@ -612,26 +612,26 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
     <div class="cx-head">
         <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="cx-logo" crossorigin="anonymous">
         <h2>Talisha Data &amp; Insights Solutions</h2>
-        <p>Address : P.O. BOX 84 - 40100, KISUMU</p>
-        <p>Tel : 0717-676373</p>
-        <p>aumalorna@gmail.com</p>
+        <p><i class="fas fa-location-dot cx-i"></i>Address : P.O. BOX 84 - 40100, KISUMU</p>
+        <p><i class="fas fa-phone cx-i"></i>Tel : 0717-676373</p>
+        <p><i class="fas fa-envelope cx-i"></i>aumalorna@gmail.com</p>
     </div>
 
     <!-- META -->
     <div class="cx-meta">
-        <div class="cx-row"><span>Receipt #: <b id="previewReceiptNo"></b></span><span id="previewDate"></span></div>
-        <div class="cx-row"><span>Served By: <b id="previewUser"></b></span><span id="previewTime"></span></div>
+        <div class="cx-row"><span><i class="fas fa-hashtag cx-i"></i>Receipt #: <b id="previewReceiptNo"></b></span><span><i class="far fa-calendar cx-i"></i><span id="previewDate"></span></span></div>
+        <div class="cx-row"><span><i class="fas fa-user-tie cx-i"></i>Served By: <b id="previewUser"></b></span><span><i class="far fa-clock cx-i"></i><span id="previewTime"></span></span></div>
     </div>
 
     <!-- CLIENT -->
     <div class="cx-client">
-        <p>Client: <b id="previewCustomer"></b></p>
-        <p>Phone: <span id="previewPhone"></span></p>
-        <p>ID: <span id="previewId"></span></p>
+        <p><i class="fas fa-user cx-i"></i>Client: <b id="previewCustomer"></b></p>
+        <p><i class="fas fa-mobile-screen cx-i"></i>Phone: <span id="previewPhone"></span></p>
+        <p><i class="fas fa-id-card cx-i"></i>ID: <span id="previewId"></span></p>
     </div>
 
     <!-- ITEMS (rows are generated into #previewItems by script.js) -->
-    <div class="cx-th"><span>ITEM</span><span>QTY</span><span>TOTAL</span></div>
+    <div class="cx-th"><span><i class="fas fa-box-open cx-i"></i>ITEM</span><span>QTY</span><span>TOTAL</span></div>
     <div id="previewItems" class="rc-items"></div>
 
     <!-- TOTAL (built from script.js's total, which stays hidden) -->
@@ -639,10 +639,10 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
     <div id="totalsContainer" class="rc-total-wrap" style="display:none"></div>
 
     <!-- NOTES + FOOTER -->
-    <p class="cx-notes-l"><b>Notes:</b></p>
+    <p class="cx-notes-l"><i class="fas fa-note-sticky cx-i"></i><b>Notes:</b></p>
     <div class="rc-notes-sec cx-notes"><div class="rc-notes-txt" id="previewNotes"></div></div>
-    <p class="cx-goods">Goods Once Sold Cannot Be Re-Accepted</p>
-    <p class="cx-thanks"><b>Thank you for your business!</b></p>
+    <p class="cx-goods"><i class="fas fa-shield-halved cx-i"></i>Goods Once Sold Cannot Be Re-Accepted</p>
+    <p class="cx-thanks"><b>Thank you for your business!</b> <i class="fas fa-heart cx-heart"></i></p>
 
     <!-- Fields that are still saved/used by script.js but no longer shown on the receipt -->
     <div style="display:none" aria-hidden="true">
@@ -693,6 +693,30 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
 #receiptPreview.rc.rcx .rc-notes-sec{padding:0;border:0}
 #receiptPreview.rc.rcx .rc-notes-txt{color:#111;font-weight:400;overflow-wrap:anywhere}
 #receiptPreview.rc.rcx .cx-goods{margin:.9em 0 .8em}
+
+/* ===== Alive: icons + gentle motion ===== */
+#receiptPreview.rc.rcx .cx-i{display:inline-block;width:1.15em;margin-right:.5em;text-align:center;font-size:.9em;color:#3b82c4}
+#receiptPreview.rc.rcx .cx-head{border-bottom-color:rgba(59,130,196,.35)}
+#receiptPreview.rc.rcx .cx-head p .cx-i{margin-right:.45em}
+#receiptPreview.rc.rcx .cx-client{border-left:3px solid #3b82c4}
+#receiptPreview.rc.rcx .cx-th{color:#1f5ca3}
+#receiptPreview.rc.rcx .rc-item-name::before{content:"\f3cd";font-family:"Font Awesome 6 Free";font-weight:900;font-size:.9em;color:#3b82c4;margin-right:.5em}
+#receiptPreview.rc.rcx .rc-imei{padding-left:1.5em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cg fill='%233b82c4'%3E%3Crect x='1' width='2' height='16'/%3E%3Crect x='5' width='1' height='16'/%3E%3Crect x='8' width='3' height='16'/%3E%3Crect x='13' width='1' height='16'/%3E%3Crect x='16' width='2' height='16'/%3E%3Crect x='20' width='3' height='16'/%3E%3C/g%3E%3C/svg%3E") no-repeat .05em .25em / 1.1em .75em}
+#receiptPreview.rc.rcx .cx-total span:last-child{color:#1f5ca3}
+#receiptPreview.rc.rcx .cx-heart{display:inline-block;margin-left:.3em;color:#e11d48;animation:cxBeat 1.4s ease-in-out infinite}
+#receiptPreview.rc.rcx .cx-logo{animation:cxFloat 4s ease-in-out infinite}
+#receiptPreview.rc.rcx .cx-total.cx-pop{animation:cxPop .45s ease both}
+#receiptPreview.rc.rcx .rc-item{animation:cxUp .4s ease both}
+#receiptPreview.rc.rcx .cx-head{animation:cxUp .5s ease both}
+#receiptPreview.rc.rcx .cx-meta{animation:cxUp .5s .08s ease both}
+#receiptPreview.rc.rcx .cx-client{animation:cxUp .5s .16s ease both}
+#receiptPreview.rc.rcx .cx-th{animation:cxUp .5s .24s ease both}
+#receiptPreview.rc.rcx .cx-notes-l,#receiptPreview.rc.rcx .cx-goods,#receiptPreview.rc.rcx .cx-thanks{animation:cxUp .5s .32s ease both}
+@keyframes cxUp{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
+@keyframes cxFloat{50%{transform:translateY(-.3em)}}
+@keyframes cxPop{0%{opacity:.4;transform:scale(.94)}60%{transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes cxBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+@media print,(prefers-reduced-motion:reduce){#receiptPreview.rc.rcx,#receiptPreview.rc.rcx *{animation:none!important}}
 </style>
 <script>
 /* Builds "TOTAL (n ITEMS)  KSH x.00" from script.js's own total, which stays hidden */
@@ -707,9 +731,10 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
     var a='TOTAL ('+c+' ITEMS)', b='KSH '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
     if(out.dataset.v===a+b) return; out.dataset.v=a+b;
     out.innerHTML='';
-    var x=document.createElement('span'); x.textContent=a;
+    var x=document.createElement('span'); x.innerHTML='<i class="fas fa-coins cx-i"></i>'+a;
     var y=document.createElement('span'); y.textContent=b;
     out.appendChild(x); out.appendChild(y);
+    out.classList.remove('cx-pop'); void out.offsetWidth; out.classList.add('cx-pop');
   }
   new MutationObserver(render).observe(src,{childList:true,subtree:true,characterData:true});
   if(items) new MutationObserver(render).observe(items,{childList:true});
