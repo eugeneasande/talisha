@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- CONSTANTS ---
     const CONFIG = {
-        API_KEY: "AIzaSyD3X2LfNG7-A8fdejLeUAkpbT7W5_E-Jl4", 
+         
         SHEET_URL: 'https://script.google.com/macros/s/AKfycbzQoj2jQpQMVTsTR9FpvdfnxfaW438pUu2WwV7jSsVpIq7WJikTb8XmKWJfYxfHMPfN/exec',
         STOCK_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxj6YQOkr7UA8pS7IEf-T-yvTPr4dqn28nxzPdWP7uMBGYuq0H6U6D3WKF8EOxzXyIf/exec',
         COMPANY_NAME: 'Talisha Data & Insights Solutions',
@@ -1012,31 +1012,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // --- Method 1: ASAX AI (Direct) ---
         const extractWithAsax = async (base64, mimeType, pType) => {
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${CONFIG.API_KEY}`;
-            let prompt = "";
-            if (pType === 'general') {
-                prompt = `Extract receipt data JSON: { "customerName": string, "phone": string, "frontOfficer": string, "items": [{ "model": string, "imei": string, "price": number }] }. Look for 'Front officer' or similar label.`;
-            } else {
-                prompt = `Extract ID number as JSON: { "id": string }`;
-            }
-
-            try {
-                const res = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{
-                            parts: [{ text: prompt }, { inlineData: { mimeType: mimeType, data: base64 } }]
-                        }]
-                    })
-                });
-                const data = await res.json();
-                const text = data.candidates[0].content.parts[0].text;
-                handleExtractedJson(parseAI(text), pType);
-            } catch (e) {
-                handleExtractionError(e, pType);
-            }
-        };
+    try {
+        const r = await authenticatedFetch('aiExtract', { kind: pType, mimeType: mimeType, image: base64 });
+        if (!r || r.status !== 'success') throw new Error((r && r.message) || 'AI failed');
+        handleExtractedJson(parseAI(r.text), pType);
+    } catch (e) {
+        handleExtractionError(e, pType);
+    }
+};
 
         // --- Method 2: CLOUD 2 (Puter) ---
         const extractWithPuter = async (fullDataUrl, pType) => {
