@@ -605,106 +605,117 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
                         <div class="lg:col-span-5 flex justify-center items-start receipt-wrapper mt-6 lg:mt-0">
                             
 <!-- ===================== NEW RECEIPT (Shuhari-style layout, Talisha theme) ===================== -->
-<div id="receiptPreview" class="rc relative overflow-hidden">
-    
+<div id="receiptPreview" class="rc rcx relative overflow-hidden">
+    <div class="cx-wm" aria-hidden="true">TALISHA</div>
 
     <!-- HEADER -->
-    <div class="rc-head">
-        <div class="rc-head-l">
-            <div class="rc-brand">
-                <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="rc-logo" crossorigin="anonymous">
-                <h2>Talisha Data &amp; Insights Solutions</h2>
-            </div>
-            <div class="rc-addr">
-                <p>P.O. BOX 84 - 40100, KISUMU</p>
-                <p>TEL: 0717-676373</p>
-                <p>aumalorna@gmail.com</p>
-            </div>
-        </div>
-        <div class="rc-head-r">
-            <span class="rc-eb">Receipt</span>
-            <b id="previewReceiptNo" class="rc-no"></b>
-        </div>
+    <div class="cx-head">
+        <img src="/images/tdlogo.png" onerror="this.style.display='none'" alt="Talisha" class="cx-logo" crossorigin="anonymous">
+        <h2>Talisha Data &amp; Insights Solutions</h2>
+        <p>Address : P.O. BOX 84 - 40100, KISUMU</p>
+        <p>Tel : 0717-676373</p>
+        <p>aumalorna@gmail.com</p>
     </div>
 
     <!-- META -->
-    <div class="rc-sec rc-meta">
-        <div class="rc-kv">
-            <span class="k">Date</span><span class="v" id="previewDate"></span>
-            <span class="k">Served by</span><span class="v" id="previewUser"></span>
-            <span class="k">Time</span><span class="v" id="previewTime"></span>
-        </div>
+    <div class="cx-meta">
+        <div class="cx-row"><span>Receipt #: <b id="previewReceiptNo"></b></span><span id="previewDate"></span></div>
+        <div class="cx-row"><span>Served By: <b id="previewUser"></b></span><span id="previewTime"></span></div>
     </div>
 
-    <!-- CUSTOMER -->
-    <div class="rc-sec">
-        <span class="rc-eb">Customer Details</span>
-        <div class="rc-kv">
-            <span class="k">Name</span><span class="v" id="previewCustomer"></span>
-            <span class="k">Tel</span><span class="v" id="previewPhone"></span>
-            <span class="k">ID No</span><span class="v" id="previewId"></span>
-            <span class="k">NOK Name</span><span class="v" id="previewNokName"></span>
-            <span class="k">NOK Tel</span><span class="v" id="previewNokPhone"></span>
-        </div>
+    <!-- CLIENT -->
+    <div class="cx-client">
+        <p>Client: <b id="previewCustomer"></b></p>
+        <p>Phone: <span id="previewPhone"></span></p>
+        <p>ID: <span id="previewId"></span></p>
     </div>
 
-    <!-- PHONE DESCRIPTION (items are generated into #previewItems by script.js) -->
-    <div class="rc-sec rc-itemsec">
-        <span class="rc-eb">Phone Description</span>
-        <div id="previewItems" class="rc-items"></div>
-        <div class="rc-kv rc-spec">
-            <div class="rc-row" id="rowCapacity" hidden><span class="k">Capacity</span><span class="v" id="previewCapacity"></span></div>
-            <div class="rc-row" id="rowRam" hidden><span class="k">RAM</span><span class="v" id="previewRam"></span></div>
-            <div class="rc-row" id="rowWarranty" hidden><span class="k">Warranty</span><span class="v" id="previewWarranty"></span></div>
-        </div>
-    </div>
+    <!-- ITEMS (rows are generated into #previewItems by script.js) -->
+    <div class="cx-th"><span>ITEM</span><span>QTY</span><span>TOTAL</span></div>
+    <div id="previewItems" class="rc-items"></div>
 
-    <!-- NOTES (hidden automatically when empty) -->
-    <div class="rc-sec rc-notes-sec">
-        <span class="rc-eb">Notes</span>
-        <div class="rc-notes-txt" id="previewNotes"></div>
-    </div>
+    <!-- TOTAL (built from script.js's total, which stays hidden) -->
+    <div id="cxTotal" class="cx-total"></div>
+    <div id="totalsContainer" class="rc-total-wrap" style="display:none"></div>
 
-    <!-- TOTAL -->
-    <div id="totalsContainer" class="rc-total-wrap"></div>
+    <!-- NOTES + FOOTER -->
+    <p class="cx-notes-l"><b>Notes:</b></p>
+    <div class="rc-notes-sec cx-notes"><div class="rc-notes-txt" id="previewNotes"></div></div>
+    <p class="cx-goods">Goods Once Sold Cannot Be Re-Accepted</p>
+    <p class="cx-thanks"><b>Thank you for your business!</b></p>
 
-    <!-- VERIFY (Partners on the left, QR on the right) -->
-    <div class="rc-verify">
-        <div class="rc-vl rc-partners">
-            <span class="rc-eb">Partners</span>
-            <div class="rc-plogos">
-                <span class="rc-p rc-samsung">
-                    <img src="/images/samsung.png" alt="Samsung" style="display:none" crossorigin="anonymous"
-                         onload="this.style.display='block';this.nextElementSibling.style.display='none'">
-                    <span class="rc-pt">SAMSUNG</span>
-                </span>
-                <i class="rc-psep"></i>
-                <span class="rc-p rc-watu">
-                    <img src="/images/watu.png" alt="watu" style="display:none" crossorigin="anonymous"
-                         onload="this.style.display='block';this.nextElementSibling.style.display='none'">
-                    <span class="rc-pt">watu</span>
-                </span>
-            </div>
-        </div>
-        <div class="rc-vr">
-            <div id="receiptQrCode" class="rc-qr"></div>
-            <div class="rc-vt">
-                <b>Verify Receipt</b>
-                <span>Scan to verify<br>or visit our store</span>
-                <em>Ref: <span id="previewRef"></span></em>
-            </div>
-        </div>
-    </div>
-
-    <!-- FOOTER -->
-    <div class="rc-foot">
-        <div>
-            <p class="rc-thanks">Thank you for shopping with us</p>
-            <p class="rc-goods">Goods Once Sold Will Not Be Re-Accepted</p>
-            <p class="rc-dealers">Dealers in Phones &amp; Electronic Accessories</p>
-        </div>
+    <!-- Fields that are still saved/used by script.js but no longer shown on the receipt -->
+    <div style="display:none" aria-hidden="true">
+        <span id="previewNokName"></span><span id="previewNokPhone"></span>
+        <div id="rowCapacity" hidden><span id="previewCapacity"></span></div>
+        <div id="rowRam" hidden><span id="previewRam"></span></div>
+        <div id="rowWarranty" hidden><span id="previewWarranty"></span></div>
+        <div id="receiptQrCode"></div>
+        <span id="previewRef"></span>
     </div>
 </div>
+<style id="receipt-classic">
+/* Classic receipt layout (KwikHand style). Overrides receipt.css; font size/fit rules from there still apply. */
+#receiptPreview.rc.rcx{font-family:'Inconsolata',ui-monospace,Menlo,Consolas,monospace;color:#111;background:#fff;line-height:1.4}
+#receiptPreview.rc.rcx > *:not(.cx-wm){position:relative;z-index:1}
+#receiptPreview.rc.rcx p{margin:0}
+#receiptPreview.rc.rcx b{font-weight:700;color:#111}
+#receiptPreview.rc.rcx .cx-wm{position:absolute;top:58%;left:50%;transform:translate(-50%,-50%) rotate(-32deg);font-size:5.2em;font-weight:700;letter-spacing:.08em;color:rgba(0,0,0,.05);white-space:nowrap;pointer-events:none;z-index:0}
+#receiptPreview.rc.rcx .cx-head{text-align:center;padding-bottom:1em;border-bottom:2px solid #e5e7eb}
+#receiptPreview.rc.rcx .cx-logo{display:block;height:5.5em;width:auto;max-width:60%;object-fit:contain;margin:0 auto .7em}
+#receiptPreview.rc.rcx .cx-head h2{margin:0 0 .3em;font-size:1.6em;font-weight:700;line-height:1.15;color:#111}
+#receiptPreview.rc.rcx .cx-head p{font-size:1em;line-height:1.5;overflow-wrap:anywhere}
+#receiptPreview.rc.rcx .cx-meta{padding:1em 0 .4em}
+#receiptPreview.rc.rcx .cx-row{display:flex;justify-content:space-between;gap:.6em;margin:.5em 0}
+#receiptPreview.rc.rcx .cx-row > span{overflow-wrap:anywhere}
+#receiptPreview.rc.rcx .cx-client{background:#f8f9fb;border-radius:.7em;padding:.9em 1em;margin:.7em 0 1.2em}
+#receiptPreview.rc.rcx .cx-client p{margin:.3em 0;overflow-wrap:anywhere}
+#receiptPreview.rc.rcx .cx-th{display:flex;font-weight:700;border-bottom:2px dashed #9ca3af;padding-bottom:.3em}
+#receiptPreview.rc.rcx .cx-th span:nth-child(1){flex:1}
+#receiptPreview.rc.rcx .cx-th span:nth-child(2){width:3em;text-align:center}
+#receiptPreview.rc.rcx .cx-th span:nth-child(3){width:6em;text-align:right}
+#receiptPreview.rc.rcx .rc-item{display:block;padding:.9em 0 .4em;border:0}
+#receiptPreview.rc.rcx .rc-item:first-child{padding-top:.9em}
+#receiptPreview.rc.rcx .rc-item-top{display:flex;align-items:flex-start}
+#receiptPreview.rc.rcx .rc-item-name,
+#receiptPreview.rc.rcx .rc-item-qty,
+#receiptPreview.rc.rcx .rc-item-amt{display:block;grid-column:auto;font-weight:700;font-size:1em;color:#111;margin:0;padding:0}
+#receiptPreview.rc.rcx .rc-item-name{flex:1;width:auto;text-align:left;padding-right:.6em;overflow-wrap:anywhere}
+#receiptPreview.rc.rcx .rc-item-qty{width:3em;text-align:center}
+#receiptPreview.rc.rcx .rc-item-amt{width:6em;text-align:right}
+#receiptPreview.rc.rcx .rc-item-name::before,
+#receiptPreview.rc.rcx .rc-item-qty::before,
+#receiptPreview.rc.rcx .rc-item-amt::before{content:none}
+#receiptPreview.rc.rcx .rc-imei{display:block;grid-column:auto;margin:.5em 0 0;font-size:.95em;font-weight:400;color:#111;overflow-wrap:anywhere}
+#receiptPreview.rc.rcx .rc-imei::before{content:"IMEI: ";font-size:1em;font-weight:400;color:inherit}
+#receiptPreview.rc.rcx .cx-total{display:flex;justify-content:space-between;gap:.6em;font-weight:700;margin-top:1em;padding:1.4em 0 1em;border-bottom:2px dashed #9ca3af}
+#receiptPreview.rc.rcx .cx-notes-l{margin:1.3em 0 .4em}
+#receiptPreview.rc.rcx .rc-notes-sec{padding:0;border:0}
+#receiptPreview.rc.rcx .rc-notes-txt{color:#111;font-weight:400;overflow-wrap:anywhere}
+#receiptPreview.rc.rcx .cx-goods{margin:.9em 0 .8em}
+</style>
+<script>
+/* Builds "TOTAL (n ITEMS)  KSH x.00" from script.js's own total, which stays hidden */
+(function(){
+  var src=document.getElementById('totalsContainer'), out=document.getElementById('cxTotal'), items=document.getElementById('previewItems');
+  if(!src||!out) return;
+  function render(){
+    var el=src.querySelector('strong'), t=((el?el.textContent:src.textContent)||'').replace(/\s/g,'');
+    var m=t.match(/[\d,]+(\.\d+)?/);
+    if(!m){ out.innerHTML=''; out.dataset.v=''; return; }
+    var n=parseFloat(m[0].replace(/,/g,'')), c=items?items.querySelectorAll('.rc-item').length:0;
+    var a='TOTAL ('+c+' ITEMS)', b='KSH '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    if(out.dataset.v===a+b) return; out.dataset.v=a+b;
+    out.innerHTML='';
+    var x=document.createElement('span'); x.textContent=a;
+    var y=document.createElement('span'); y.textContent=b;
+    out.appendChild(x); out.appendChild(y);
+  }
+  new MutationObserver(render).observe(src,{childList:true,subtree:true,characterData:true});
+  if(items) new MutationObserver(render).observe(items,{childList:true});
+  render();
+})();
+</script>
 <script>
 /* mirror the receipt number into the "Ref:" line (script.js needs no change) */
 (function(){
@@ -1296,9 +1307,9 @@ body.tut-on #tutBar{display:flex}
     { s: "#triggerIdScanBtn", t: "Scan ID Card", d: "Take or upload a photo of the ID card and the ID number is read for you." },
     { s: "#nokName", t: "NOK Name", d: "Next of kin: a person to contact if the customer cannot be reached." },
     { s: "#nokPhone", t: "NOK Phone", d: "Phone number of the next of kin." },
-    { s: "#warranty", t: "Warranty Period", d: "How long the phone is covered. It prints on the receipt under Phone Description." },
-    { s: "#capacity", t: "Capacity", d: "The phone's storage, for example 64 GB. Pick from the list or type your own." },
-    { s: "#ram", t: "RAM", d: "The phone's memory, for example 4 GB. Pick from the list or type your own." },
+    { s: "#warranty", t: "Warranty Period", d: "How long the phone is covered. It is saved with the sale but no longer printed on the receipt." },
+    { s: "#capacity", t: "Capacity", d: "The phone's storage, for example 64 GB. Pick from the list or type your own. It is saved with the sale but not printed on the receipt." },
+    { s: "#ram", t: "RAM", d: "The phone's memory, for example 4 GB. Pick from the list or type your own. It is saved with the sale but not printed on the receipt." },
     { s: "#receiptNumber", t: "Receipt #", d: "Created automatically and cannot be edited. Every sale gets its own number." },
     { s: "#user", t: "User", d: "The person serving the customer. It prints as Served by." },
     { s: "#receiptDate", t: "Date", d: "The sale date. It starts as today. Change it only for a back-dated sale." },
@@ -1312,7 +1323,7 @@ body.tut-on #tutBar{display:flex}
     { s: "#downloadBtn", t: "Download", d: "Saves the receipt as an image and records the sale." },
     { s: "#copyBtn", t: "Copy", d: "Copies the receipt image so you can paste it into WhatsApp or another app." },
     { s: "#newSaleBtn", t: "Clear / New Sale", d: "Empties the whole form to start a new sale. Download or save a draft first if you need this one." },
-    { s: "#receiptPreview", pass: 1, t: "Receipt preview", d: "A live preview of the receipt. It updates as you type, and this is exactly what gets printed or downloaded. The QR code lets anyone verify the receipt." },
+    { s: "#receiptPreview", pass: 1, t: "Receipt preview", d: "A live preview of the receipt. It updates as you type, and this is exactly what gets printed or downloaded." },
     { s: "#historyFab", t: "Local History", d: "Opens receipts made on this device. Search them and tap one to reload it." },
 
     /* database */
