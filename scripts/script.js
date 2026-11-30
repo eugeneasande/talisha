@@ -20,11 +20,11 @@ window.__receiptFresh=false;
         if (!expiry) return true;
         return new Date().getTime() > parseInt(expiry);
     }
-
     function clearSession() {
-        localStorage.removeItem(SESSION_TOKEN_KEY);
-        localStorage.removeItem(SESSION_EXPIRY_KEY);
-        localStorage.removeItem('talisha_sessionUser'); localStorage.removeItem('talisha_provider'); localStorage.removeItem('talisha_auth_email'); // Legacy cleanup
+        AI_KEY = null;
+        localStorage.removeItem(CONFIG.SESSION_TOKEN_KEY);
+        localStorage.removeItem(CONFIG.SESSION_EXPIRY_KEY);
+        localStorage.removeItem('talisha_sessionUser'); localStorage.removeItem('talisha_provider'); localStorage.removeItem('talisha_auth_email');
     }
 
     // Check session validity
@@ -490,6 +490,17 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     let notificationTimeout;
+
+    let AI_KEY = null;   // memory only: never saved to storage; gone on refresh, logout or session expiry
+
+async function loadAiKey() {
+    try {
+        const r = await authenticatedFetch('getAiKey');
+        if (r && r.status === 'success' && r.key) AI_KEY = r.key;
+    } catch (e) { console.warn('AI key unavailable'); }
+}
+
+
     let activeUploadType = null;
 
     // --- AI PROVIDER SELECTION & UI TOGGLES ---
@@ -534,6 +545,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 state.currentUser = data.username;
                 if (data.expires_in) localStorage.setItem(CONFIG.SESSION_EXPIRY_KEY, String(Date.now() + data.expires_in));
                 sessionGuardStart();
+                loadAiKey();
                 document.getElementById('user').value = data.username;
                 document.getElementById('welcomeUser').textContent = `Hi, ${data.username}`;
                 if (data.provider === 'ASAX ACCOUNT') {
