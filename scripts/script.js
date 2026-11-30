@@ -1011,11 +1011,28 @@ document.addEventListener('DOMContentLoaded', function() {
         };
 
         // --- Method 1: ASAX AI (Direct) ---
-        const extractWithAsax = async (base64, mimeType, pType) => {
+       const extractWithAsax = async (base64, mimeType, pType) => {
+    let prompt = "";
+    if (pType === 'general') {
+        prompt = `Extract receipt data JSON: { "customerName": string, "phone": string, "frontOfficer": string, "items": [{ "model": string, "imei": string, "price": number }] }. Look for 'Front officer' or similar label.`;
+    } else {
+        prompt = `Extract ID number as JSON: { "id": string }`;
+    }
+
     try {
-        const r = await authenticatedFetch('aiExtract', { kind: pType, mimeType: mimeType, image: base64 });
-        if (!r || r.status !== 'success') throw new Error((r && r.message) || 'AI failed');
-        handleExtractedJson(parseAI(r.text), pType);
+        if (!AI_KEY) await loadAiKey();          // only if it was not loaded at start
+        if (!AI_KEY) throw new Error('AI key unavailable');
+
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': AI_KEY },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: mimeType, data: base64 } }] }]
+            })
+        });
+        const data = await res.json();
+        const text = data.candidates[0].content.parts[0].text;
+        handleExtractedJson(parseAI(text), pType);
     } catch (e) {
         handleExtractionError(e, pType);
     }
