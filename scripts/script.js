@@ -20,10 +20,9 @@ window.__receiptFresh=false;
         if (!expiry) return true;
         return new Date().getTime() > parseInt(expiry);
     }
-    function clearSession() {
-        AI_KEY = null;
-        localStorage.removeItem(CONFIG.SESSION_TOKEN_KEY);
-        localStorage.removeItem(CONFIG.SESSION_EXPIRY_KEY);
+        function clearSession() {
+        localStorage.removeItem(SESSION_TOKEN_KEY);
+        localStorage.removeItem(SESSION_EXPIRY_KEY);
         localStorage.removeItem('talisha_sessionUser'); localStorage.removeItem('talisha_provider'); localStorage.removeItem('talisha_auth_email');
     }
 
@@ -33,7 +32,7 @@ window.__receiptFresh=false;
     if (!sessionToken || isSessionExpired()) {
         clearSession();
         alert("Session expired or invalid. Please login again.");
-        window.location.href = LOGIN_PAGE;
+        window.location.href = LOGIN_PAGE + '?redirect=' + encodeURIComponent(location.pathname);
         throw new Error("Authentication required"); // Stop script execution
     }
 
