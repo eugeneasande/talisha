@@ -2207,33 +2207,44 @@ async function loadAiKey() {
         });
     });
 
-        // --- FORCE QR FETCH BUTTON ---
+           // --- FORCE QR FETCH BUTTON (in development) ---
     document.getElementById('forceQrBtn').addEventListener('click', async function () {
-        const btn = this, orig = btn.innerHTML;
-        const rn = document.getElementById('receiptNumber').value;
+        const btn = this;
+        if (btn.disabled) return;
+        const orig = btn.innerHTML, t0 = Date.now();
 
-        if (!rn || rn === '...') return showNotification('QR not shown: no receipt number yet.', 'error');
-        if (!state.isTransactionSaved) return showNotification('QR not shown: save this receipt first (Download or Copy), then press Show QR.', 'error');
-        if (typeof QRCode === 'undefined') return showNotification('QR not shown: the QR library did not load. Refresh the page.', 'error');
-
-        const queued = window.RapidSyncManager && window.RapidSyncManager.getQueue().some(q => q.payload && q.payload[0] && q.payload[0].receipt_no === rn);
-        if (queued) showNotification('Note: this receipt is still syncing, so scanning the QR may say "not found" until it finishes.', 'info');
-
+        // spinner starts instantly so the click always feels registered
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Fetching QR...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Fetching QR...</span><span class="dev-tag">In development</span>';
+
         try {
+            const rn = document.getElementById('receiptNumber').value;
+            console.log('[ShowQR] clicked. receipt:', rn, 'saved:', state.isTransactionSaved);
+
+            if (!rn || rn === '...') return showNotification('QR not shown: no receipt number yet.', 'error');
+            if (!state.isTransactionSaved) return showNotification('QR not shown: save this receipt first (Download or Copy), then press Show QR.', 'error');
+            if (typeof QRCode === 'undefined') return showNotification('QR not shown: the QR library did not load. Refresh the page.', 'error');
+
+            const queued = window.RapidSyncManager && window.RapidSyncManager.getQueue().some(q => q.payload && q.payload[0] && q.payload[0].receipt_no === rn);
+            if (queued) showNotification('Note: this receipt is still syncing, so scanning the QR may say "not found" until it finishes.', 'info');
+
             const t = await Promise.race([
                 authenticatedFetch('generateVerificationToken', { receipt_no: rn }),
                 new Promise((_, rej) => setTimeout(() => rej(new Error('the server took too long to respond')), 10000))
             ]);
+            console.log('[ShowQR] server reply:', t);
+
             if (!t || t.status !== 'success' || !t.token) { qrFail((t && t.message) || 'the server did not return a token'); return; }
             renderTinyQR(rn, t.token);
             const box = document.getElementById('receiptQrCode');
             if (!box || !box.querySelector('canvas,img')) { qrFail('the QR could not be drawn'); return; }
             showNotification('QR loaded.', 'success');
         } catch (e) {
+            console.error('[ShowQR] error:', e);
             qrFail(e.message || 'network error');
         } finally {
+            const wait = 700 - (Date.now() - t0);
+            if (wait > 0) await new Promise(r => setTimeout(r, wait));
             btn.disabled = false;
             btn.innerHTML = orig;
         }
