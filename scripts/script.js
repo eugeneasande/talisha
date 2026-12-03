@@ -1582,7 +1582,7 @@ async function loadAiKey() {
 
     // --- FINALIZE TRANSACTION ---
     function finalizeTransaction(historyEntry) {
-        window.__receiptFresh=false; setSaveGate(false); // number is consumed; a new one must be fetched before next save/copy
+        window.__receiptFresh=false; // number is consumed; buttons stay enabled while this receipt is saved
         if (!historyEntry) return;
         saveToLocalHistory(historyEntry);
         if (document.querySelector('[data-tab="stats"]').classList.contains('active')) {
@@ -2100,7 +2100,7 @@ async function loadAiKey() {
 
     // --- DOWNLOAD WITH AUTH ---
     document.getElementById('downloadBtn').addEventListener('click', async function() {
-        if(!window.__receiptFresh){ showNotification('Fetching a fresh receipt number… try again in a moment.','error'); fetchLastReceipt(); return; }
+        if(!window.__receiptFresh && !state.isTransactionSaved){ showNotification('Fetching a fresh receipt number… try again in a moment.','error'); fetchLastReceipt(); return; }
         const btn = this;
         const originalBtn = btn.innerHTML;
 
@@ -2147,7 +2147,7 @@ async function loadAiKey() {
 
     // --- COPY WITH AUTH ---
     document.getElementById('copyBtn').addEventListener('click', async function() {
-        if(!window.__receiptFresh){ showNotification('Fetching a fresh receipt number… try again in a moment.','error'); fetchLastReceipt(); return; }
+        if(!window.__receiptFresh && !state.isTransactionSaved){ showNotification('Fetching a fresh receipt number… try again in a moment.','error'); fetchLastReceipt(); return; }
         const btn = this;
         const originalText = btn.innerHTML;
 
