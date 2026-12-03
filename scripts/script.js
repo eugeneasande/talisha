@@ -2228,9 +2228,9 @@ async function loadAiKey() {
             const queued = window.RapidSyncManager && window.RapidSyncManager.getQueue().some(q => q.payload && q.payload[0] && q.payload[0].receipt_no === rn);
             if (queued) showNotification('Note: this receipt is still syncing, so scanning the QR may say "not found" until it finishes.', 'info');
 
-            const t = await Promise.race([
-                authenticatedFetch('generateVerificationToken', { receipt_no: rn }),
-                new Promise((_, rej) => setTimeout(() => rej(new Error('the server took too long to respond')), 10000))
+                        const t = await Promise.race([
+                __authRaw('generateVerificationToken', { receipt_no: rn }),
+                new Promise((_, rej) => setTimeout(() => rej(new Error('the server took too long to respond')), 30000))
             ]);
             console.log('[ShowQR] server reply:', t);
 
