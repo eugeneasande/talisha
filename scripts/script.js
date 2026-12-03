@@ -715,6 +715,11 @@ async function loadAiKey() {
 
     document.getElementById('addItemBtn').addEventListener('click', () => addItemRow());
 
+        function qrFail(reason) {
+        console.error('QR:', reason);
+        showNotification('QR not shown: ' + String(reason).replace(/^ASAX CLOUD:\s*/, '') + ' Press "Show QR" to retry.', 'error');
+    }
+
     // --- QR CODE GENERATION ---
     window.renderTinyQR = function(receiptNo, token) {
         const qrContainer = document.getElementById('receiptQrCode');
@@ -1534,11 +1539,13 @@ async function loadAiKey() {
                 // --- NEW: GENERATE VERIFICATION TOKEN & QR ---
                 try {
                     const tokenData = await authenticatedFetch('generateVerificationToken', { receipt_no: document.getElementById('receiptNumber').value });
-                    if(tokenData.status === 'success') {
+                                        if(tokenData.status === 'success') {
                         renderTinyQR(document.getElementById('receiptNumber').value, tokenData.token);
+                    } else {
+                        qrFail(tokenData.message || 'the server did not return a token');
                     }
                 } catch(e) {
-                    console.error("Token generation failed", e);
+                    qrFail(e.message || 'network error');
                 }
                 // ---------------------------------------------
 
@@ -1736,7 +1743,7 @@ async function loadAiKey() {
                 if(tokenData.status === 'success') {
                     renderTinyQR(data.receipt_no, tokenData.token);
                 }
-            }).catch(e => console.error("Failed to load QR token", e));
+                        }).catch(e => qrFail(e.message || 'network error'));
         // ----------------------------------------------------------
     }
 
@@ -2200,6 +2207,38 @@ async function loadAiKey() {
         });
     });
 
+        // --- FORCE QR FETCH BUTTON ---
+    document.getElementById('forceQrBtn').addEventListener('click', async function () {
+        const btn = this, orig = btn.innerHTML;
+        const rn = document.getElementById('receiptNumber').value;
+
+        if (!rn || rn === '...') return showNotification('QR not shown: no receipt number yet.', 'error');
+        if (!state.isTransactionSaved) return showNotification('QR not shown: save this receipt first (Download or Copy), then press Show QR.', 'error');
+        if (typeof QRCode === 'undefined') return showNotification('QR not shown: the QR library did not load. Refresh the page.', 'error');
+
+        const queued = window.RapidSyncManager && window.RapidSyncManager.getQueue().some(q => q.payload && q.payload[0] && q.payload[0].receipt_no === rn);
+        if (queued) showNotification('Note: this receipt is still syncing, so scanning the QR may say "not found" until it finishes.', 'info');
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Fetching QR...';
+        try {
+            const t = await Promise.race([
+                authenticatedFetch('generateVerificationToken', { receipt_no: rn }),
+                new Promise((_, rej) => setTimeout(() => rej(new Error('the server took too long to respond')), 10000))
+            ]);
+            if (!t || t.status !== 'success' || !t.token) { qrFail((t && t.message) || 'the server did not return a token'); return; }
+            renderTinyQR(rn, t.token);
+            const box = document.getElementById('receiptQrCode');
+            if (!box || !box.querySelector('canvas,img')) { qrFail('the QR could not be drawn'); return; }
+            showNotification('QR loaded.', 'success');
+        } catch (e) {
+            qrFail(e.message || 'network error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+        }
+    });
+
     // --- SEARCH TABS ---
     document.querySelectorAll('[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2407,7 +2446,7 @@ async function loadAiKey() {
                 if(tokenData.status === 'success') {
                     renderTinyQR(r.receipt_no, tokenData.token);
                 }
-            }).catch(e => console.error("Failed to load QR token", e));
+                       }).catch(e => qrFail(e.message || 'network error'));
         // ----------------------------------------------------------
     }
 
