@@ -747,8 +747,8 @@ window.ensureQr = async function(rn) {
         
         new QRCode(qrWrapper, {
             text: verifyUrl,
-            width: 64, 
-            height: 64,
+            width: 256,
+            height: 256,
             colorDark : "#000000",
             colorLight : "#ffffff",
             correctLevel : QRCode.CorrectLevel.L 
@@ -780,6 +780,8 @@ window.ensureQr = async function(rn) {
         document.getElementById('previewWarranty').textContent = document.getElementById('warranty').value || 'N/A';
         // Hide the Notes block entirely when there are no notes
         document.getElementById('previewNotes').parentElement.style.display = document.getElementById('notes').value.trim() ? '' : 'none';
+        const nl = document.querySelector('.cx-notes-l');
+        if (nl) nl.style.display = document.getElementById('notes').value.trim() ? '' : 'none';
 
         const dStr = document.getElementById('receiptDate').value;
         if (dStr) document.getElementById('previewDate').textContent = new Date(dStr).toLocaleDateString('en-GB');
