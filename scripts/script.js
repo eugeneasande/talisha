@@ -721,6 +721,15 @@ async function loadAiKey() {
     }
 
     // --- QR CODE GENERATION ---
+    // QR helper: fetch a verification token and draw the QR for a saved receipt
+window.ensureQr = async function(rn) {
+    try {
+        const t = await authenticatedFetch('generateVerificationToken', { receipt_no: rn });
+        if (t && t.status === 'success' && t.token) { renderTinyQR(rn, t.token); return true; }
+    } catch (e) {}
+    return false;
+};
+
     window.renderTinyQR = function(receiptNo, token) {
         const qrContainer = document.getElementById('receiptQrCode');
         if(!qrContainer) return;
@@ -744,6 +753,10 @@ async function loadAiKey() {
             colorLight : "#ffffff",
             correctLevel : QRCode.CorrectLevel.L 
         });
+
+        // Fill the <img> synchronously so html2canvas always captures the QR
+        const cv = qrWrapper.querySelector('canvas'), im = qrWrapper.querySelector('img');
+        if (cv && im) { im.src = cv.toDataURL('image/png'); im.style.display = 'block'; cv.style.display = 'none'; }
         
         // Safely append the text element so we don't wipe the canvas
         const textNode = document.createElement('div');
@@ -1573,6 +1586,7 @@ async function loadAiKey() {
                 }
                 state.isTransactionSaved = true;
                 saveSession();
+                await window.ensureQr(document.getElementById('receiptNumber').value);
 
                 state.isSavingTransaction = false;
                 return { historyEntry, isDuplicate: true };
@@ -3349,6 +3363,9 @@ window.RapidSyncManager = {
                             showNotification(`⚠️ Background Sync: Duplicate detected for Receipt #${item.payload[0].receipt_no}! Not saved to DB.`, "error");
                         } else {
                             showNotification(`Receipt #${item.payload[0].receipt_no} Saved to Database!`, "success");
+                            if (document.getElementById('receiptNumber').value === item.payload[0].receipt_no && state.isTransactionSaved) {
+                                window.ensureQr(item.payload[0].receipt_no);
+                            }
                         }
                     } else {
                         item.attempts = (item.attempts || 0) + 1;
