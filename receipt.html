@@ -617,7 +617,6 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
     <div id="receiptQrCode"></div>
     <p class="cx-qr-l">SCAN TO VERIFY</p>
 </div>
-    <div id="receiptQrCode"></div>
 </div>
 
     <!-- Fields that are still saved/used by script.js but no longer shown on the receipt -->
@@ -683,7 +682,7 @@ html:not(.dark) #sessGuard{box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
 #receiptPreview.rc.rcx #receiptQrCode{display:block!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;background:none!important}
 #receiptPreview.rc.rcx #receiptQrCode > div:last-child{display:none!important}
 #receiptPreview.rc.rcx #receiptQrCode img,
-#receiptPreview.rc.rcx #receiptQrCode canvas{background:#fff;padding:.25em;max-width:7em;height:auto}
+#receiptPreview.rc.rcx #receiptQrCode canvas{background:#fff;padding:.25em;width:7em!important;height:7em!important;max-width:none}
 #receiptPreview.rc.rcx .cx-qr-l{margin:.3em 0 0;font-size:.75em;font-weight:700;letter-spacing:.04em;white-space:nowrap;color:#111}
 </style>
 <script>
